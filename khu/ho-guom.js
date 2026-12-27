@@ -25,24 +25,7 @@ bien: [['CÀ PHÊ BỜ HỒ', 'Nâu đá, kem, sinh tố', '#36261c', '#eed7a2',
   ['KEM ỐC QUẾ', 'Kem cốm, kem dừa, kem đậu xanh', '#f3efe2', '#c8322a', 'caphe', 2], ['TRÀ CHANH', 'Trà đào, trà vải, hướng dương', '#1c6b45', '#fff6c8', 'caphe', 0], ['GIÀY DÉP HÀNG DẦU', 'Giày da, dép xăng đan', '#1d2733', '#ffd35a', 'maydo', 1], ['BÁNH MÌ', 'Pa tê, trứng, thịt xiên', '#e2a21c', '#7a1a10', 'pho', 2], ['BÚN CHẢ', 'Nem cua bể, trà đá', '#ede2c4', '#a8301c', 'buncha', 2], ['LỤA TƠ TẰM', 'Khăn, áo, túi thêu', '#5a2358', '#f7dcae', 'maydo', 1]],
 quan: (x, z) => x > 97 && z < 30 ? [8, 7, 0, 8, 11, 6, 1, 9] : [0, 6, 1, 7, 4, 10, 3, 9, 5, 2, 11],
 // 16: nền nước sâu (chỉ có màu nước và trời lật ngược). 17: gợn sóng sát mặt. 18: bóng của công trình dưới nước. 19: lá cây xếp tấm (p > .5: bóng dưới nước)
-vatLieu: `
- else if(id>15.5&&id<19.5){vec3 d=-Ve;const float MN=${MN.toFixed(2)};float gr=clamp(-d.y,0.,1.),F=.04+.76*pow(1.-gr,4.6);vec3 al0=uSc*.20+(uHor+uZen)*.42,than=vec3(.056,.142,.024)*al0,nh=vec3(.74,.92,.70);vec3 lit=vec3(0.);bool gu=id<18.5||p1>.5;
- if(id==19.){vec4 t=texture(uLf,vUv);t.rgb*=vec3(.98,1.24,.84);float a=t.a*(1.+max(0.,log2(max(length(VX),length(VY))*1024.))*.30);if(a<.42)discard;vec3 n=normalize(vN);if(gu)n.y=-n.y;vec3 lc=pow(t.rgb,vec3(2.2))*pow(vC.rgb,vec3(2.2))*1.9;float nl=dot(n,uSun),sh=gu?1.:shadow(P,uSun*3.);vec4 v2=gu?vec4(0.,.3,0.,.7):vol(P,vec3(0.));
-  vec3 sn=uSc*sh*(max(nl*.75+.25,0.)*.8+.75*pow(max(dot(d,uSun),0.),3.)*vec3(1.1,1.2,.45)+.14);float E1=max(v2.a*.5+dot(n,v2.xyz)*.8,0.)+.08*v2.a;lit=lc*(sn+mix(uHor,uZen,.5+.5*n.y)*E1+uGr*.12);
-  #ifdef DEM
-  for(int i=0;i<8;i++){vec3 l=uLp[i].xyz-P;if(gu)l.y=uLp[i].y-(2.*MN-P.y);float d2=dot(l,l),r2=uLp[i].w*uLp[i].w;if(d2<r2){float k=1.-d2/r2;lit+=lc*uLc[i]*uN*k*k*.6/(1.+d2*.12);}}
-  #endif
- }else if(id==18.){float nl=max(dot(N,uSun),0.);lit=c*(uSc*nl*.8+mix(uHor,uZen,.5+.5*N.y)*.62+uGr*.2);
-  #ifdef DEM
-  for(int i=0;i<8;i++){vec3 l=uLp[i].xyz-vec3(P.x,2.*MN-P.y,P.z);float d2=dot(l,l),r2=uLp[i].w*uLp[i].w;if(d2<r2){float k=1.-d2/r2;lit+=c*uLc[i]*uN*k*k*(.3+.6*max(dot(N,l)/sqrt(d2),0.))/(1.+d2*.12);}}
-  #endif
- }
- if(gu){float t=(MN-cameraPosition.y)/min(d.y,-1e-4);vec3 S=cameraPosition+d*t;float lo=log2(max(t*.0011/max(gr,.03),.0004)*256.);vec2 s1=S.xz*.62,s2=S.zx*1.9+.37;float a=textureLod(uNo,s1,lo+log2(.62)).r*.55+textureLod(uNo,s2,lo+log2(1.9)).g*.45;
-  if(id==17.){if(a<.62||t>60.)discard;e=mix(than*1.06,sky(normalize(vec3(d.x,-d.y+.10,d.z)))*nh,min(F+.03,.95));}
-  else if(id==16.){e=mix(than,sky(normalize(vec3(d.x,-d.y,d.z)))*nh,F);dist=t;e*=.93+.14*textureLod(uNo,S.xz*.011,0.).g;}
-  else{if(a>.63)discard;e=mix(than,lit*.80,min(F*1.1+.10,.95));}
- }else e=lit;
- c=vec3(0.);tr=0.;rough=1.;N=vec3(0.,1.,0.);}`,
+get vatLieu() { return window.VLT?.rieng['ho-guom'] || ''; }, // ma/khu-tay.js
 chu({ cell, txt, plate, g2, R, rnd }) {
   const HAN = '"Noto Serif CJK SC","Noto Serif TC","KaiTi","SimSun","Songti SC","MS Mincho",serif', { PI, sin, cos } = Math;
   const nen = (w, h, c, k = 260) => { g2.fillStyle = c; g2.fillRect(0, 0, w, h); for (let i = 0; i < k; i++) { g2.fillStyle = `rgba(${rnd() < .6 ? '90,88,76' : '255,253,244'},.09)`; g2.fillRect(rnd() * w, rnd() * h, R(1, 5), R(6, 60)); } };
@@ -205,6 +188,7 @@ duong() {
   const O = { id: 2, c: '#242a27', r: .4, w: .3 }, denG = lodV => collect(() => { cy(0, 0, 0, .11, .05, 3.1, O, lodV ? 5 : 10); for (let i = 0; i < 4; i++) { const a = i * RX + .4; limb([0, 2.7, 0], [cos(a) * .42, 2.82, sin(a) * .42], .02, .02, O, 4); sp(cos(a) * .42, 3.0, sin(a) * .42, .19, .19, .19, { id: 14, c: '#f6f1e4', p: .8, k: .34 }, lodV ? 6 : 12); } sp(0, 3.3, 0, .21, .21, .21, { id: 14, c: '#f6f1e4', p: .8, k: .34 }, lodV ? 6 : 12); }), ds = []; // dọc bờ hồ
   P.doc(HO, 24, (x, z, r) => { for (const s of [-1, 1]) { const X = x + sin(r) * 2.6 * s, Z = z + cos(r) * 2.6 * s; if (!inP(HO, X, Z) && !(abs(Z - 4.7) < 5 && X > -6 && X < 20)) { ds.push([X, Z]); break; } } }); for (const q of [[-50.5, 8], [-56.5, 24.5], [-76, 24.6], [18, 9.5], [30, .2], [44, 9.6], [52, -1.5]]) ds.push(q); { const a = denG(0), b = denG(1); lodSet([a, b], 30, ds.map(q => TR(q[0], .14, q[1]))); const g = b.clone(), m = g.attributes.aM.array; for (let i = 0; i < m.length; i += 4) if (m[i] !== 14) m[i] = 18; lodSet([g, g], NEVER, ds.map(q => TR(q[0], 2 * MN - .14, q[1], {}, 1, -1, 1))); for (const q of ds) if (hypot(q[0], q[1]) < 130) CHAN.push([q[0], q[1], .16]); }
   const ghe = collect(() => { for (const s of [-.55, .55]) cb(s, 0, 0, .16, .4, .4, DAX, .03); cb(0, .4, 0, 1.7, .1, .5, DAX, .03); }), gs = []; P.doc(HO, 8, (x, z, r, l, i) => { for (const s of [-1, 1]) { const X = x + sin(r) * 1.5 * s, Z = z + cos(r) * 1.5 * s; if (!inP(HO, X, Z) && !(abs(Z - 4.7) < 6 && X > -8 && X < 20) && !ds.some(q => hypot(q[0] - X, q[1] - Z) < 2)) { gs.push(TR(X, .14, Z, { ry: r })); if (hypot(X, Z) < 130) for (const e of [-.5, .5]) CHAN.push([X + cos(r) * e, Z - sin(r) * e, .27]); break; } } }); lodSet([ghe, ghe], 20, gs, 0, 160);
+  for (const [a, b, c, d] of [[150, 65, 150, 104.5], [150, 104.5, -88, 104.5]]) tuong([[a, b], [c, d]], .5); // hết phần vẽ kỹ ở phía nam quảng trường: phía sau không còn ô phố nào
   P.vach('Phố Đinh Tiên Hoàng', { r: 240 }); signPole(61.5, -4.5, RX, 'p0');
   /* Bưu điện và dãy nhà xa sau hàng cây */
   const kinh = { id: 6, c: '#3a4348', p: .4, r: .2 }, buuDien = b => at(76, 0, 428, -RX - .13, () => { const W = 92, H = 23, dd = 16, T = { id: 0, c: '#e9e2d0', w: .45 }, n = 21; bx(0, 0, -dd / 2, W, H, dd, T); for (let f = 0; f < 6; f++) { bx(0, 1.2 + f * 3.6, .03, W - 3, 2.1, .1, f < 5 ? kinh : TOI); if (!b) bx(0, .7 + f * 3.6, .12, W - 2.4, .5, .25, T); } for (let i = 0; i <= n; i++) bx((i / n - .5) * (W - 2.6), 0, .25, .55, H, .6, T); cb(0, H, -dd / 2 + .6, W + 3, .7, dd + 3.6, { ...T, c: '#d8cfba' }, .05); bx(-W * .32, H + .7, -8, 12, 3, 7, T); bx(4, 6, .4, 13, 12.4, .3, { id: 0, c: '#cfd2cc', w: .4 }); if (!b) for (let i = 0; i < 12; i++) for (let j = 0; j < 11; j++) bx(-1.6 + i * 1.02, 6.4 + j * 1.1, .56, .72, .8, .03, TOI);

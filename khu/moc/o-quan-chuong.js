@@ -3,7 +3,7 @@
 {
 const UX = .98403, UZ = -.17801, q_ = (x, z) => [x * UX - z * UZ, x * UZ + z * UX];
 (window.MOC ||= []).push({
-ten: 'Ô Quan Chưởng', the: [176.599, -368.297], r: 13,
+ten: 'Ô Quan Chưởng', khu: 'o-quan-chuong', the: [176.599, -368.297], r: 13,
 chu({ cell, txt, g2, R, rnd }) {
 cell('mc_oqb', 410, 0, 210, 140, (w, h) => { g2.fillStyle = '#b9b4a8'; g2.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g2.fillStyle = `rgba(${rnd() < .5 ? '60,56,48' : '225,220,208'},.10)`; g2.fillRect(rnd() * w, rnd() * h, R(2, 40), R(1, 14)); } g2.strokeStyle = '#7d786d'; g2.lineWidth = 3; g2.strokeRect(9, 9, w - 18, h - 18); const f = '"Be Vietnam Pro",Arial'; txt('CỬA Ô QUAN CHƯỞNG', w / 2, 41, 18, '#57524a', 700, w - 30, f); txt('DI TÍCH LỊCH SỬ', w / 2, 71, 18, '#57524a', 700, w - 30, f); txt('ĐÃ XẾP HẠNG', w / 2, 102, 18, '#57524a', 700, w - 30, f); });
 cell('mc_oqh', 0, 0, 400, 181, (w, h) => { g2.fillStyle = '#8b8376'; g2.fillRect(0, 0, w, h); for (let i = 0; i < 350; i++) { g2.fillStyle = `rgba(${rnd() < .6 ? '40,36,30' : '190,182,166'},.12)`; g2.fillRect(rnd() * w, rnd() * h, R(2, 30), R(2, 30)); } for (const [d, c] of [[3, '#4b463d'], [0, '#aaa292']]) ['門', '河', '東'].forEach((c1, i) => txt(c1, w * (.19 + .31 * i) + d, h / 2 + d, 111, c, 700, 9999, '"Noto Serif CJK SC","Noto Serif TC","SimSun","Songti SC","MS Mincho",serif')); });

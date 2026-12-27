@@ -36,11 +36,7 @@ cell('km', 1420, 1866, 300, 164, (w, h) => { g2.fillStyle = '#121014'; g2.fillRe
 cell('sona', 1724, 1562, 300, 150, (w, h) => { g2.fillStyle = '#17449b'; g2.fillRect(0, 0, w, h); txt('SỐ 27', w / 2, h / 2, 80, '#fff', 800); });
 },
 // đá lát phố: viên nhỏ xếp hàng ngang, ẩm và bóng; ban đêm soi ánh đèn hai dãy quán
-vatLieu: ` else if(id==16.){vec2 a=vec2(P.z/.215,P.x/.108);float ro=floor(a.y);a.x+=.5*mod(ro,2.)+(h2(vec2(ro,3.))-.5)*.14;vec2 i=vec2(floor(a.x),ro),f=fract(a),d=vec2(min(f.x,1.-f.x)*.215,min(f.y,1.-f.y)*.108);float fw=max(length(GX),length(GY)),mo=1.-smoothstep(.003,.008+fw*.8,min(d.x,d.y)+(n3.r-.5)*.006),fa=smoothstep(.10,.03,fw);mo=mix(.17,mo,smoothstep(.07,.025,fw));float v=mix(.5,h2(i+.3),fa);
- c=mix(vec3(.17,.155,.14),vec3(.40,.345,.285),v*v*.8+.12)*(.75+.5*n3.g)*mix(1.12,.72,uN);c=mix(c,vec3(.17,.095,.07),step(.86,h2(i+9.1))*fa*.7);c=mix(c,vec3(.035,.032,.03),mo*.85);c*=.78+.45*n0.r;float mid=smoothstep(2.4,.6,abs(P.z)),we=smoothstep(.30,.62,no(q,.16,.4).g*.7+n0.g*.35)*(1.-mo*.7);rough=mix(.8,mix(.5,.26,uN),we);c*=mix(1.,mix(.88,.72,uN),we);
- bmp=(vec2(h2(i+1.7),h2(i+5.1))-.5)*.10*fa+(n3.ba-.5)*.16;
- if(uN>0.){vec3 n2=normalize(N+T*bmp.x*.7+B*bmp.y*.7),r=reflect(-Ve,n2);r.y=abs(r.y)+.015;float zp=r.z>0.?3.:-3.,t=(zp-P.z)/(abs(r.z)<.01?.01:r.z);vec3 h=P+r*max(t,0.);float y=smoothstep(.15,.7,h.y)*smoothstep(3.3,2.2,h.y),k=h2(vec2(floor(h.x/2.4),zp)),F=.045+.8*pow(1.-max(dot(N,Ve),0.),4.);vec3 co=k<.40?vec3(1.,.60,.26):k<.56?vec3(1.,.20,.09):k<.62?vec3(1.,.85,.6):k<.67?vec3(.25,.9,.45):k<.84?vec3(1.,.22,.72):k<.93?vec3(.2,.7,1.):vec3(.55,.3,1.);co*=.35+.9*h2(vec2(floor(h.x/.55),zp+2.));
-  e+=co*y*F*(.35+.65*we)*2.1*uN*step(-6.,h.x)*step(h.x,64.);}}`,
+get vatLieu() { return window.VLT?.rieng['ta-hien'] || ''; }, // ma/khu-tay.js
 // các kiểu quán chỉ có ở đây
 quanRieng(T) { const { bx, cy, sp, pl, limb, tube, lathe, add, at, cb, UB, UP, TR, prop, LX, R, rnd, pick, lq, m, hop, ong, dia, NH, TOP, BG, SAT, GO, INOX, DEN_, gia, goiHang, chaiL, chaiHang, honHop, banAn, bat, chongBat, RX, UPS, chan } = T, { floor, max, min, sin, cos, PI } = Math;
   const SAM = { id: 15, c: '#4a2c1c', w: .5, r: .6 }, XANH = { id: 2, c: '#1d3f33', r: .5, w: .6 }, XA2 = { id: 2, c: '#2f6a52', r: .5, w: .5 }, Ô = n => window.KHU.nho[n];

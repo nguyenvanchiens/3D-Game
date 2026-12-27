@@ -2,13 +2,13 @@
 // tới ranh giới thì đổi sang mà vẫn đứng đúng chỗ đó, nhìn đúng hướng đó.
 (() => {
 const { hypot, floor, abs, sin, cos, atan2, min, max, round, PI } = Math, $ = i => document.getElementById(i), CO = DSO.co, NUA = CO / 2 + DSO.le, u = new URLSearchParams(location.search);
-// các khu vẽ tay: gốc và hướng trục x trong toạ độ chung, khung đi được theo toạ độ riêng
-const KT = window.KHUTAY || {}; for (const k in KT) { const K = KT[k], l = hypot(...K.x); K.c = K.x[0] / l; K.s = K.x[1] / l; K.goc = atan2(K.s, K.c); }
+// các khu vẽ tay: gốc và hướng trục x trong toạ độ chung, phần đất của khu theo toạ độ riêng. Chúng được ghép vào những ô phố nhìn thấy chúng (ma/ghep.js)
+const KT = window.KHUTAY || {}; for (const k in KT) { const K = KT[k], l = hypot(...K.x); K.c = K.x[0] / l; K.s = K.x[1] / l; }
 const veRieng = (K, x, z) => [(x - K.o[0]) * K.c + (z - K.o[1]) * K.s, -(x - K.o[0]) * K.s + (z - K.o[1]) * K.c], veChung = (K, x, z) => [K.o[0] + x * K.c - z * K.s, K.o[1] + x * K.s + z * K.c];
 const trongTay = (k, x, z, le) => { const K = KT[k], [a, b] = veRieng(K, x, z), r = K.di; return a > r[0] + le && a < r[1] - le && b > r[2] + le && b < r[3] - le; };
 const oVuong = (x, z) => floor(x / CO) + '_' + floor(z / CO), tam = o => o.split('_').map(v => (+v + .5) * CO);
 // chỗ này thuộc khung nào; đang ở khung nào thì ưu tiên ở lại thêm vài mét để không đổi qua đổi lại
-const thuoc = (x, z, dang) => { for (const k in KT) if (trongTay(k, x, z, dang === k ? 1.2 : 5)) return k; const o = oVuong(x, z); if (dang && !KT[dang] && DSO.o[dang] && gon(dang, x, z)) return dang; return DSO.o[o] ? o : dang && !KT[dang] ? dang : ganNhat(x, z); };
+const thuoc = (x, z, dang) => { const o = oVuong(x, z); if (dang && DSO.o[dang] && gon(dang, x, z)) return dang; return DSO.o[o] ? o : dang || ganNhat(x, z); };
 const gon = (o, x, z, le = 9) => { const t = tam(o); return max(abs(x - t[0]), abs(z - t[1])) < CO / 2 + le; };
 const ganNhat = (x, z) => { let d = 1e9, r = ''; for (const o in DSO.o) { const t = tam(o), k = max(abs(x - t[0]), abs(z - t[1])); if (k < d) { d = k; r = o; } } return r; };
 // Một khung duy nhất, bên trong giữ hai cảnh (chỗ 0 và chỗ 1): một cảnh đang đi, một cảnh là ô sắp tới hoặc ô vừa qua. Hai cảnh dùng chung vật liệu,
@@ -16,11 +16,16 @@ const ganNhat = (x, z) => { let d = 1e9, r = ''; for (const o in DSO.o) { const 
 const SRC = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#c9d3d6}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#an{display:none}</style></head><body><canvas id="c"></canvas><div id="an"><h1></h1><p id="goiy"></p><div id="can"><i></i></div><button id="nutdao"></button><div id="goc"></div><div id="gio"></div><div id="tai"></div></div><script>
 window.KHUNG=1;window.__phien=1;const ban=m=>parent.postMessage(m,'*'),CHO=[null,null],mk=t=>URL.createObjectURL(new Blob([t],{type:'text/javascript'}));let dang=-1,ma=[],kem={},luot=0,vaoRoi=0,co,uTho='';window.__o={};
 // kho nhà dựng sẵn: ô nào sắp có thể tới thì luồng ngầm dựng trước, để đó; cần tới chỉ còn đưa lên card
-const KHO=new Map(),baoKho=()=>ban({kho:[...KHO.keys(),...(viec?[viec.id]:[])],ranh:!viec});let viec=null,tho=null;
+const KHO=new Map(),baoKho=()=>ban({kho:[...KHO.keys(),...(viec?[viec.id]:[])],ranh:!viec});let viec=null,tho=null,xep=null;
 const layNha=(m,s)=>{if(KHO.has(m.id)){const d=KHO.get(m.id);if(s<0)return;KHO.delete(m.id);baoKho();return Promise.resolve(d)}
-if(viec&&viec.id===m.id){if(s>=0)viec.s=s;return viec.p}if(viec){if(s<0)return;tho.terminate();tho=null}
-const w=tho||=moTho(),v=viec={id:m.id,s};v.p=new Promise(r=>{w.onmessage=e=>{const d=e.data;if(d.chu&&v.s>=0)ban({s:v.s,loi:d.chu});if(d.nha){if(viec===v)viec=null;if(v.s<0){KHO.set(m.id,d.nha);while(KHO.size>2)KHO.delete(KHO.keys().next().value)}baoKho();r(d.nha)}}});
-w.postMessage({...kem,bien:{...m.bien,DIACHI:m.dc,CL:{m:CL.m,g:CL.g},DO:{tx:DO.tx,g:DO.g}},ma:[ma[0],...m.maTho,ma[1]]});return v.p};
+if(viec&&viec.id===m.id){if(s>=0){viec.s=s;xep=null}return viec.p}
+// đang dở ô khác thì để nó xây nốt rồi cất vào kho, ô này xếp ngay sau: bỏ dở là mất cả khu vẽ tay đã dựng, xây lại từ đầu lâu gấp mấy lần
+if(viec){if(s<0)return;viec.s=-1;return new Promise(r=>{xep={m,s,r}})}
+const w=tho||=moTho(),v=viec={id:m.id,s};v.p=new Promise(r=>{w.onmessage=e=>{const d=e.data;if(d.chu&&v.s>=0)ban({s:v.s,loi:d.chu});if(d.nha){viec=null;if(v.s<0){KHO.set(m.id,d.nha);while(KHO.size>2)KHO.delete(KHO.keys().next().value)}else r(d.nha);const x=xep;xep=null;if(x)layNha(x.m,x.s).then(x.r);baoKho()}}});
+const goc={...kem,bien:{...m.bien,DIACHI:m.dc,CL:{m:CL.m,g:CL.g},DO:{tx:DO.tx,g:DO.g}}},nho=vaoRoi?[]:(m.tay||[]).map(t=>t.id);w.postMessage({...goc,ma:[ma[0],...m.maTho,ma[1]],tay:m.tay,nho});
+// lúc mở trang chưa có ai đang đi: khu vẽ tay để một luồng phụ dựng song song cho nhanh, xong thì chuyển sang luồng chính ghép vào
+if(!vaoRoi)for(const t of m.tay||[]){const p=moTho();p.onmessage=e=>{if(e.data.tayXong){w.postMessage({napTay:e.data.tayXong,k:e.data.k},boDem(e.data.k));p.terminate()}};p.postMessage({...goc,chiTay:t})}return v.p};
+const boDem=T=>{const s=new Set(),f=(v,k)=>{if(!v||typeof v!=='object')return;if(ArrayBuffer.isView(v)){s.add(v.buffer);return}if(k<8)for(const e of Array.isArray(v)?v:Object.values(v))if(e&&typeof e==='object')f(e,k+1)};for(const n of['g','lo','v','day','chu','nen'])f(T[n],0);return[...s]};
 const nap=L=>{for(const t of L){const s=document.createElement('script');s.textContent=t;document.body.append(s);s.remove()}},moTho=()=>{const w=new Worker(uTho);w.onerror=e=>ban({loi:'Không dựng được phố: '+e.message});return w},G_=()=>CHO[dang]?.G;
 addEventListener('message',e=>{const m=e.data;
 if(m.am){Object.assign(window,m.bien);uTho=mk(m.tho);ma=m.ma;kem={thu:m.thu,phong:m.phong};const im=document.createElement('script');im.type='importmap';im.textContent=JSON.stringify({imports:{three:mk(m.thu[0]),'three/addons/utils/BufferGeometryUtils.js':mk(m.thu[1])}});document.head.append(im);
@@ -36,39 +41,54 @@ addEventListener('resize',()=>G_()?.size());const vong=t=>{requestAnimationFrame
 <\/script></body></html>`;
 /* ---------- tải tệp ---------- */
 const taiTep = f => new Promise((ok, loi) => { const s = document.createElement('script'); s.src = f; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); loi(new Error('Thiếu tệp ' + f)); }; document.head.append(s); });
-let hangCho = Promise.resolve(); const lay = id => hangCho = hangCho.then(async () => { for (const k of ['THUA', 'MUC', 'KHUDAT', 'TN']) delete window[k]; const tay = KT[id]; await taiTep(tay ? `khu/${id}-dat.js` : `khu/o/${id}.js`); const r = { THUA: window.THUA, KHUDAT: window.KHUDAT }; if (window.MUC) r.MUC = window.MUC; return r; });
+// dữ liệu khu vẽ tay chỉ nạp một lần; nha: tâm từng căn và căn đó có thuộc phần đất của khu không
+const tamThua = t => { let x = 0, z = 0, n = 0; for (let i = 3; i < t.length; i += 2, n++) { x += t[i] / 10; z += t[i + 1] / 10; } return [x / n, z / n]; }, xoaDl = () => { for (const k of ['THUA', 'MUC', 'KHUDAT', 'TN']) delete window[k]; };
+const DLTAY = {}, layTay = async k => { if (!DLTAY[k]) { xoaDl(); await taiTep(`khu/${k}-dat.js`); const { THUA, KHUDAT } = window, r = KT[k].di, o = k === 'ho-guom' && KHUDAT.nuoc[0][0], ho = o && Array.from({ length: o.length / 2 }, (_, i) => [o[i * 2] / 10, o[i * 2 + 1] / 10]); DLTAY[k] = { bien: { THUA, KHUDAT }, ho, nha: THUA.map(tamThua).map(([x, z]) => [...veChung(KT[k], x, z), x > r[0] && x < r[1] && z > r[2] && z < r[3] || k === 'ho-guom' && !DSO.o[oVuong(...veChung(KT[k], x, z))]]) }; } return DLTAY[k]; };
+// khu vẽ tay nào có phần đất cách ô này dưới 62 m thì ghép vào ô; xa hơn thì ô tự dựng bản gọn (khu/moc)
+const BOTAY = /^[01]_[3-7]$/; // bờ tây hồ (phố Lê Thái Tổ): đứng sát bờ này thì bản gọn vẽ kỹ hơn khu Hồ Gươm, vốn chỉ vẽ bờ tây để nhìn từ xa
+const tayGan = id => { const t = tam(id), L = []; for (const k in KT) { if (k === 'ho-guom' && BOTAY.test(id)) continue; const K = KT[k], r = K.di; let d = 1e9; for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) { const [x, z] = veChung(K, r[0] + (r[1] - r[0]) * i / 40, r[2] + (r[3] - r[2]) * j / 40); d = min(d, hypot(max(0, abs(x - t[0]) - CO / 2), max(0, abs(z - t[1]) - CO / 2))); } if (d < 62) L.push(k); } return L; };
+let hangCho = Promise.resolve(); const lay = id => hangCho = hangCho.then(async () => {
+  const t = tam(id), TAYID = tayGan(id), tay = []; for (const k of TAYID) { const d = await layTay(k), K = KT[k], q = { id: k, c: K.c, s: K.s, x: K.o[0] - t[0], z: K.o[1] - t[1], di: K.di, doi: VLT.doi[k] || 0 }; if (d.ho) { q.hoR = d.ho; q.oCo = Object.keys(DSO.o); q.goc = K.o; q.CO = CO; q.ho = d.ho.map(p => { const v = veChung(K, ...p); return [v[0] - t[0], v[1] - t[1]]; }); } tay.push({ id: k, q, bien: d.bien, ma: [GOI['ma/hang-quan'], GOI['khu/' + k], GOI['ma/pho-chung'], GOI['ma/canh']] }); }
+  xoaDl(); await taiTep(`khu/o/${id}.js`); const r = { THUA: window.THUA, KHUDAT: window.KHUDAT, TAYID }, loc = GHEP.loc.o(tay.map(a => a.q)); if (window.MUC) r.MUC = window.MUC;
+  if (loc) { const giu = r.THUA.map(h => { const [x, z] = tamThua(h), X = x + t[0], Z = z + t[1]; for (const k of TAYID) { let d = 1.4, c = null; for (const n of DLTAY[k].nha) { const e = hypot(n[0] - X, n[1] - Z); if (e < d) { d = e; c = n; } } if (c) { if (c[2]) return false; } else if (trongTay(k, X, Z, 0)) return false; } return !(loc.coHo && loc.bo(x, z)); }); r.THUA = r.THUA.filter((_, i) => giu[i]); if (r.MUC) r.MUC = r.MUC.filter((_, i) => giu[i]); }
+  // cây ở quanh ô tới 235 m, theo toạ độ riêng của ô: nhờ vậy đứng ở ô này đã thấy đúng những hàng cây của ô kế
+  const C = window.CAY || []; r.CAYXA = []; for (let i = 0; i < C.length; i += 2) { const x = C[i] / 10, z = C[i + 1] / 10; if (hypot(x - t[0], z - t[1]) > 235 || loc?.bo(x - t[0], z - t[1])) continue; const v = sin(x * 12.9898 + z * 78.233) * 43758.5453; r.CAYXA.push([x - t[0], z - t[1], v - floor(v)]); }
+  r.NHAXA = []; for (const n of window.NHABONG || []) if (hypot(n[1] / 10 - t[0], n[2] / 10 - t[1]) < 235) { const q = [n[0] / 10]; let x = 0, z = 0, m = 0; for (let i = 1; i < n.length; i += 2, m++) { q.push(n[i] / 10 - t[0], n[i + 1] / 10 - t[1]); x += q[i]; z += q[i + 1]; } if (!loc?.bo(x / m, z / m)) r.NHAXA.push(q); }
+  return { bien: r, tay }; });
 /* ---------- hai cảnh trong một khung ---------- */
 let diDao = u.get('dao') === '1', nay = null, sau = null, gio = 'Buổi sáng', vt = null, phim = new Set(), can = [0, 0]; const canhs = [], F = document.createElement('iframe'); let san = 0, am = 0;
 F.setAttribute('sandbox', 'allow-scripts'); F.setAttribute('aria-hidden', 'true'); F.tabIndex = -1; const thu3d = document.createElement('canvas').getContext('webgl2'), co3d = !!thu3d; thu3d?.getExtension('WEBGL_lose_context')?.loseContext(); if (co3d) { F.srcdoc = SRC; $('canh').append(F); } const guiF = m => F.contentWindow?.postMessage(m, '*');
 for (const [src, weight, unicodeRange] of GOI.phong) document.fonts.add(new FontFace('Be Vietnam Pro', src, { weight, unicodeRange }));
-const goiO = (id, bien, dc) => { const g = GOI, tay = KT[id], kh = tay ? g['khu/' + id] : g['ma/khu-chung']; return { id, bien, dc, maTho: tay ? [kh, g['ma/pho-chung']] : [...g.nghe, ...g.moc, kh, g['ma/pho-chung']], maKhu: [kh] }; };
+const goiO = (id, { bien, tay }, dc) => { const g = GOI; return { id, bien, tay, dc, maTho: [...g.nghe, ...g.moc, g['ma/khu-chung'], g['ma/pho-chung']], maKhu: [g['ma/khu-chung']] }; };
 let kho = [], ranh = 1; // những ô luồng ngầm đã dựng sẵn hoặc đang dựng
 const mo = () => { const s = canhs.length, K = { s, id: '', xong: 0, gui: m => guiF({ s, ...m }), t0: 0, async giao(id, dc) { K.id = id; K.dc = dc; K.xong = 0; K.loi = ''; K.bien = null; K.t0 = performance.now(); const bien = await lay(id); if (K.id !== id || K.dc !== dc) return; K.bien = bien; K.phat(); },
-    phat() { if (!san || !K.bien) return; const id = K.id, tay = KT[id]; K.gui({ dung: 1, ...goiO(id, K.bien, K.dc), goc: tay ? tay.goc : 0, gio, nhuong: K !== nay ? 1 : 0 }); K.gio = gio; K.bien = null; },
+    phat() { if (!san || !K.bien) return; K.gui({ dung: 1, ...goiO(K.id, K.bien, K.dc), goc: 0, gio, nhuong: K !== nay ? 1 : 0 }); K.gio = gio; K.bien = null; },
     nhan(m) { if (m.loi !== undefined) { K.loi = m.loi; if (K === nay && !K.xong) $('tai').textContent = m.loi; } if (m.xong) { K.xong = 1; K.giay = (performance.now() - K.t0) / 1000; K.sig = [m.sig, m.tho]; if (K.gio !== gio) { K.gui({ gio }); K.gio = gio; } if (K === nay) { vaoCanh(K); sau ||= mo(); } } if (m.o && m.id === K.id) viTri(K, m); } }; canhs.push(K); return K; };
 // card đồ hoạ bị thu hồi (máy ngủ dậy, thiếu bộ nhớ, trình điều khiển khởi động lại): mở lại trang ngay chỗ đang đứng; vừa mở lại mà mất tiếp thì thôi, để người dùng tự quyết
 const baoLoi = (chu, nut) => { const t = $('tai'); t.classList.remove('xong'); t.textContent = chu; if (nut) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Mở lại'; b.onclick = nut; t.append(b); } };
 const matCard = () => { const luc = +sessionStorage.getItem('matcard') || 0, mo_ = () => { sessionStorage.setItem('matcard', Date.now()); location.search = vt ? '?' + new URLSearchParams({ x: vt[0].toFixed(1), z: vt[1].toFixed(1), yaw: vt[2].toFixed(2), ...(diDao ? { dao: 1 } : {}) }) : ''; }; if (Date.now() - luc > 9e4) { baoLoi('Đang mở lại phố…'); mo_(); } else baoLoi('Máy đang thiếu bộ nhớ đồ hoạ. Đóng bớt thẻ và ứng dụng khác rồi mở lại.', mo_); };
-addEventListener('message', e => { if (e.source !== F.contentWindow) return; const m = e.data; if (m.mat) { matCard(); return; } if (m.san) { san = 1; guiF({ am: 1, bien: { CL: window.CL, DO: window.DO }, tho: GOI['ma/tho'], thu: GOI.thu, phong: GOI.phong.filter(p => p[1] !== '600'), ma: [GOI['ma/hang-quan'], GOI['ma/canh']] }); for (const K of canhs) K.phat(); return; } if (m.kho) { kho = m.kho; ranh = m.ranh; if (ranh && nay && !nay.xong && !kho.length) dungXa(duBao().map(a => a[0]).filter(q => q !== nay.id).slice(0, 1)); return; } /* ô đầu còn đang đưa lên card thì luồng ngầm dựng luôn ô kế */ if (m.s === undefined) { if (m.loi && nay && !nay.xong) $('tai').textContent = m.loi; return; } canhs[m.s]?.nhan(m); });
-const dc = (id, p) => { if (KT[id]) return ''; const q = new URLSearchParams({ x: p[0], z: p[1], yaw: p[2], pit: p[3] ?? .06 }); return '?' + q; };
-const sangKhung = (id, p) => { if (KT[id]) { const K = KT[id], [x, z] = veRieng(K, p[0], p[1]), c = cos(K.goc), s = sin(K.goc); return [x, z, p[2] - K.goc, p[3], (p[4] || 0) * c + (p[5] || 0) * s, -(p[4] || 0) * s + (p[5] || 0) * c]; } const t = tam(id); return [p[0] - t[0], p[1] - t[1], ...p.slice(2)]; };
-const sangChung = (id, p) => { if (KT[id]) { const K = KT[id], [x, z] = veChung(K, p[0], p[1]), c = cos(K.goc), s = sin(K.goc); return [x, z, p[2] + K.goc, p[3], p[4] * c - p[5] * s, p[4] * s + p[5] * c]; } const t = tam(id); return [p[0] + t[0], p[1] + t[1], ...p.slice(2)]; };
+addEventListener('message', e => { if (e.source !== F.contentWindow) return; const m = e.data; if (m.mat) { matCard(); return; } if (m.san) { san = 1; guiF({ am: 1, bien: { CL: window.CL, DO: window.DO, VLTAY: VLT.chung(KT) }, tho: GOI['ma/ghep'] + '\n' + GOI['ma/tho'], thu: GOI.thu, phong: GOI.phong.filter(p => p[1] !== '600'), ma: [GOI['ma/hang-quan'], GOI['ma/canh']] }); for (const K of canhs) K.phat(); return; } if (m.kho) { kho = m.kho; ranh = m.ranh; if (ranh && nay && !nay.xong && !kho.length) dungXa(duBao().map(a => a[0]).filter(q => q !== nay.id).slice(0, 1)); return; } /* ô đầu còn đang đưa lên card thì luồng ngầm dựng luôn ô kế */ if (m.s === undefined) { if (m.loi && nay && !nay.xong) $('tai').textContent = m.loi; return; } canhs[m.s]?.nhan(m); });
+const dc = (id, p) => { const q = new URLSearchParams({ x: p[0], z: p[1], yaw: p[2], pit: p[3] ?? .06 }); return '?' + q; };
+const sangKhung = (id, p) => { const t = tam(id); return [p[0] - t[0], p[1] - t[1], ...p.slice(2)]; };
+const sangChung = (id, p) => { const t = tam(id); return [p[0] + t[0], p[1] + t[1], ...p.slice(2)]; };
 const vaoCanh = K => { K.gui({ vao: sangKhung(K.id, vt), phim: [...phim], day: 1, ng: diDao ? 0 : 1 }); K.gui({ can }); $('tai').classList.add('xong'); document.body.classList.add('dangdi'); };
 // phép dời từ toạ độ riêng của cảnh b sang toạ độ riêng của cảnh a, để cảnh mới nối tiếp đúng hình cũ
-const chuyenTruc = (b, a) => { const g = (KT[b]?.goc || 0) - (KT[a]?.goc || 0), [x, z] = sangKhung(a, sangChung(b, [0, 0, 0, 0, 0, 0])); return [cos(g), sin(g), x, z]; };
+const chuyenTruc = (b, a) => { const [x, z] = sangKhung(a, sangChung(b, [0, 0])); return [1, 0, x, z]; };
+// đứng trên đất của khu vẽ tay thì lấy tên chỗ riêng của khu (Cầu Thê Húc, Ngã tư Tạ Hiện…)
+const tenCho = ten => { for (const k in KT) if (trongTay(k, vt[0], vt[1], 0)) return TENTAY[k](...veRieng(KT[k], vt[0], vt[1])); return ten; };
 let doi = 0, tenCu = '', nhacO = '';
 const nhac = t => { if (t === nhacO) return; nhacO = t; $('mo').textContent = t; $('mo').classList.toggle('hien', !!t); };
 function viTri(K, m) {
   if (K === sau && doi) { const cu = nay; nay = sau; sau = cu; doi = 0; nhac(''); }
-  if (K !== nay) return; vt = sangChung(K.id, m.o); if (m.ten !== tenCu) { tenCu = m.ten; $('ten').textContent = m.ten; document.title = m.ten + ', phố cổ Hà Nội 3D'; } BD.dat(vt);
-  let id = thuoc(vt[0], vt[1], K.id); if (id !== K.id && !KT[id] && sau?.id && DSO.o[sau.id] && gon(sau.id, vt[0], vt[1])) id = sau.id; /* đứng ở góc bốn ô: ưu tiên ô đang dựng dở */ if (id !== K.id) { chuanBi(id); if (sau.xong && !doi) sang(K, id); const t = tam(KT[K.id] ? ganNhat(vt[0], vt[1]) : K.id); nhac(!sau?.xong && (KT[K.id] || max(abs(vt[0] - t[0]), abs(vt[1] - t[1])) > NUA + 18) ? 'Đang mở đoạn phố phía trước…' : ''); return; }
+  if (K !== nay) return; vt = sangChung(K.id, m.o); m.ten = tenCho(m.ten); if (m.ten !== tenCu) { tenCu = m.ten; $('ten').textContent = m.ten; document.title = m.ten + ', phố cổ Hà Nội 3D'; } BD.dat(vt);
+  let id = thuoc(vt[0], vt[1], K.id); if (id !== K.id && sau?.id && DSO.o[sau.id] && gon(sau.id, vt[0], vt[1])) id = sau.id; /* đứng ở góc bốn ô: ưu tiên ô đang dựng dở */ if (id !== K.id) { chuanBi(id); if (sau.xong && !doi) sang(K, id); const t = tam(K.id); nhac(!sau?.xong && max(abs(vt[0] - t[0]), abs(vt[1] - t[1])) > NUA + 18 ? 'Đang mở đoạn phố phía trước…' : ''); return; }
   nhac(''); if (++viTri.n % 15) return; const L = duBao(); if (!L.length) return; const [q, c] = L[0], now = performance.now(), cs = sau?.id ? (L.find(a => a[0] === sau.id)?.[1] ?? 1e9) : 1e9;
   // ô kế đã sẵn sàng và mình đang đi về phía đó: sang luôn ở vùng hai ô chồng lên nhau, để có thêm thời gian dựng ô kế nữa
-  if (sau?.xong && !doi && sau.id === q && !KT[q] && !KT[K.id] && gon(q, vt[0], vt[1], 7) && hypot(vt[4], vt[5]) > .5 && (tam(q)[0] - vt[0]) * vt[4] + (tam(q)[1] - vt[1]) * vt[5] > 0 && now - viTri.t > 2500) { sang(K, q); return; }
+  if (sau?.xong && !doi && sau.id === q && gon(q, vt[0], vt[1], 7) && hypot(vt[4], vt[5]) > .5 && (tam(q)[0] - vt[0]) * vt[4] + (tam(q)[1] - vt[1]) * vt[5] > 0 && now - viTri.t > 2500 && (q !== viTri.cu || now - viTri.t > 20000)) { sang(K, q); return; } // vừa ở ô đó sang thì không quay lại sớm: đứng quanh quẩn ở ranh giới khỏi bị đổi qua đổi lại
   if (!sau?.id || q !== sau.id && !doi && (sau.xong ? c < cs - 15 : now - sau.t0 < 3000 && c < cs - 25)) chuanBi(q);
   if (ranh && !(navigator.deviceMemory < 8)) dungXa(L.map(a => a[0]).filter(a => a !== sau?.id).slice(0, 2));
 } viTri.n = 0; viTri.t = 0;
-const sang = (K, id) => { doi = 1; viTri.t = performance.now(); sau.gui({ vao: sangKhung(id, vt), phim: [...phim], day: 1, ng: diDao ? 0 : 1, noi: chuyenTruc(id, K.id) }); };
+const sang = (K, id) => { doi = 1; viTri.cu = K.id; viTri.t = performance.now(); sau.gui({ vao: sangKhung(id, vt), phim: [...phim], day: 1, ng: diDao ? 0 : 1, noi: chuyenTruc(id, K.id) }); };
 // mạng đường của khu (tim đường, mỗi nút cách nhau chừng 4 m) để đoán những ô sắp đi tới, theo đúng lối đi thật
 const MANG = (() => { const X = [], Z = [], E = [], G = new Map(), o = (a, b) => a * 4096 + b; let n = 0; const D = []; DSO.d.forEach(([w, ft, t, ...p], d) => { let a = -1; for (let i = 2; i < p.length; i += 2) { const l = hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]), m = max(1, Math.ceil(l / 4)); for (let j = i > 2 ? 1 : 0; j <= m; j++) { const x = X[n] = p[i - 2] + (p[i] - p[i - 2]) * j / m, z = Z[n] = p[i - 1] + (p[i + 1] - p[i - 1]) * j / m; E[n] = []; D[n] = d; if (a >= 0) { E[n].push(a, l / m); E[a].push(n, l / m); } a = n; const k = o(floor(x / 5), floor(z / 5)); G.get(k)?.push(n) || G.set(k, [n]); n++; } } });
   const quanh = (x, z, f) => { const a = floor(x / 5), b = floor(z / 5); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of G.get(o(a + i, b + j)) || []) f(q, hypot(X[q] - x, Z[q] - z)); }; for (let k = 0; k < n; k++) quanh(X[k], Z[k], (q, d) => { if (D[q] !== D[k] && d < 3.6) E[k].push(q, d); }); return { X, Z, D, E, G, quanh }; })();
@@ -121,7 +141,7 @@ const BD = (() => {
   return { dat(p) { if (++lan % 6 && hypot(p[0] - pos[0], p[1] - pos[1]) < 20) { return; } pos = p; veNho(); } };
 })();
 if (!co3d) { baoLoi('Trình duyệt đang tắt đồ hoạ 3D. Bật “Tăng tốc phần cứng” trong phần cài đặt của trình duyệt rồi mở lại.', () => location.reload()); return; }
-window.PC = { toi, toiPho, tt: () => ({ nay: nay && [nay.id, nay.xong, nay.giay, nay.loi, nay.sig], sau: sau && [sau.id, sau.xong, sau.giay, sau.loi], vt, doi, kho }), canhs };
+window.PC = { ep: () => sang(nay, sau.id), toi, toiPho, tt: () => ({ nay: nay && [nay.id, nay.xong, nay.giay, nay.loi, nay.sig], sau: sau && [sau.id, sau.xong, sau.giay, sau.loi], vt, doi, kho }), canhs };
 const n0 = u.get('pho'), p0 = n0 && (DSO.p['Phố ' + n0] ? 'Phố ' + n0 : DSO.p[n0] ? n0 : ''), dd = (window.DIEMDEN || []).find(d => d.id === (u.get('khu') || 'o-quan-chuong')); if (isFinite(parseFloat(u.get('x'))) && isFinite(parseFloat(u.get('z')))) { // địa chỉ chỉ vào giữa nhà thì đưa ra mặt phố gần nhất
   let x = +u.get('x'), z = +u.get('z'), g = 1e9, q = -1; const { X, Z, D } = MANG; for (let i = 0; i < X.length; i++) { const d = hypot(X[i] - x, Z[i] - z); if (d < g) { g = d; q = i; } } if (g > DSO.d[D[q]][0] / 20 + 3) { x = X[q]; z = Z[q]; } toi(x, z, +u.get('yaw') || 0);
 } else if (p0) toiPho(p0); else if (dd) toi(...dd.toi); else toiPho('Phố Hàng Mã');

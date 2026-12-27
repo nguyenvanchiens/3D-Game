@@ -38,7 +38,7 @@ const nghe = C => { const { THREE, V, M4, TR, add, at, bx, cy, limb, tube, ext, 
 let hat = 7; const gieo = v => { hat = v >>> 0; }, rn = () => { hat = (hat * 1664525 + 1013904223) >>> 0; return hat / 4294967296; }, ra = (a, b) => a + rn() * (b - a);
 
 /* ---- Tháp Rùa trên gò ---- */
-MOC.push({ ten: 'Tháp Rùa', the: [186.3, 677.9], xa: 460, den: [[-8, 1.6, -7, 20, '#ffc06a', 30, 130], [8, 1.6, 7, 20, '#ffc06a', 30, 130]], // đèn hắt chân tháp buổi tối, số cuối: nhìn từ bờ xa vẫn giữ đèn này
+MOC.push({ khu: 'ho-guom', ten: 'Tháp Rùa', the: [186.3, 677.9], xa: 460, den: [[-8, 1.6, -7, 20, '#ffc06a', 30, 130], [8, 1.6, 7, 20, '#ffc06a', 30, 130]], // đèn hắt chân tháp buổi tối, số cuối: nhìn từ bờ xa vẫn giữ đèn này
   goc: [[-90.5, 1.7, -24], [0, 5, 0]], bo: (x, z) => hypot(x, z) < 8,
 dung(C, A) { if (xaHo(tamO([186.3, 677.9], A)) > XA_BO) return; const { THREE, M4, TR, add, at, bx, cy, lathe, RX } = C, { mot, nhon, vong, tuongLo, mai, bo, xoan } = nghe(C);
   mot(() => { // gò cỏ thấp thoải xuống nước, đường viền lấy từ dữ liệu
@@ -58,7 +58,7 @@ dung(C, A) { if (xaHo(tamO([186.3, 677.9], A)) > XA_BO) return; const { THREE, M
     for (const [x, z] of [[-5.8, -4.9], [-5.8, 5.1], [5.7, -4.9], [5.7, 5.1]]) bx(x, .4, z, .4, .4, .4, { id: 14, c: '#ffcf7a', p: .8, k: 0 }); }); } });
 
 /* ---- Đảo Ngọc: cầu Thê Húc, Đắc Nguyệt Lâu, đền Ngọc Sơn, đình Trấn Ba ---- */
-MOC.push({ the: VT.ngoc, ten: 'Đền Ngọc Sơn', xa: 460, den: [[40, 3.4, -9, 27, '#ffa45c', 34, 130]], bo: (x, z) => hypot(x, z) < 60 && inP(DN, 200 + x, 365 + z),
+MOC.push({ khu: 'ho-guom', the: VT.ngoc, ten: 'Đền Ngọc Sơn', xa: 460, den: [[40, 3.4, -9, 27, '#ffa45c', 34, 130]], bo: (x, z) => hypot(x, z) < 60 && inP(DN, 200 + x, 365 + z),
 dung(C, A) { if (xaHo(tamO(VT.ngoc, A)) > XA_BO) return; const { THREE, M4, TR, add, at, bx, cy, limb, plan, UB, RX } = C, { mot, mix, tron, vong, tuongLo, mai, bo, trongMai, truNghi, denNha } = nghe(C), T = (x, z) => [x + 62, z - 10]; // từ hệ của khu/ho-guom.js sang so với gốc đảo
   mot(() => { const dn = DN.map(q => [q[0] - 200, q[1] - 365]); plan(dn, -.05, DAT + .05, { id: 2, c: '#5b6a34', r: 1, w: .5 }); dn.forEach((a, i) => { const b = dn[(i + 1) % dn.length], l = hypot(b[0] - a[0], b[1] - a[1]); at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, atan2(-(b[1] - a[1]), b[0] - a[0]), () => { bx(0, -.05, 0, l + .2, DAT + .1, .44, { id: 12, c: '#a9a69c', w: .55, p: 0 }); bx(0, DAT + .05, 0, l + .3, .17, .62, { id: 12, c: '#7f868a', w: .3, p: 0 }); }); });
     plan([[-49, -2.4], [-49, 4], [-52, 12], [-54, 20], [-55.5, 28], [-72, 26.5], [-75, 20.4], [-59, 18.6], [-58, 2], [-56, -4]].map(q => T(...q)), DAT, .05, { id: 8, c: '#e2ab8c', w: .6 });
@@ -76,7 +76,7 @@ dung(C, A) { if (xaHo(tamO(VT.ngoc, A)) > XA_BO) return; const { THREE, M4, TR, 
   { const Q = q => [q[0] - 200, q[1] - 365]; A.tuong(DN.map(Q), .4); } } });
 
 /* ---- Bờ đông: Tháp Bút trên núi Độc Tôn, Đài Nghiên, các cổng, đền Bà Kiệu ---- */
-MOC.push({ the: VT.but, ten: 'Tháp Bút', xa: 420, bo: (x, z) => hypot(x + 7.5, z - 10.1) < 6 || hypot(x + 11, z + 33) < 5 || hypot(x - 22, z + 46) < 6,
+MOC.push({ khu: 'ho-guom', the: VT.but, ten: 'Tháp Bút', xa: 420, bo: (x, z) => hypot(x + 7.5, z - 10.1) < 6 || hypot(x + 11, z + 33) < 5 || hypot(x - 22, z + 46) < 6,
 dung(C, A) { const o = tamO(VT.but, A); if (xaHo(o) > XA_BO) return; const { THREE, M4, TR, add, at, bx, lathe, RX } = C, { mot, tron, tuongLo, mai, bo, trongMai, truNghi, denNha } = nghe(C), g = (x, z, ry, f, y = .14) => at(x - 38, y, z - 5, ry, f), W2 = { id: 12, c: '#7f7a6e', w: 1, p: 0, k: .05 }, W1 = { id: 12, c: '#989386', w: 1, p: 0, k: .07 };
   mot(() => { gieo(17); for (let i = 0; i < 70; i++) { const a = i * 2.4, k = sqrt((i + .5) / 70), r = k * 5.6, h = 3.6 * (1 - k ** 1.7), s = ra(.8, 1.5); g(38 + cos(a) * r, 18.6 + sin(a) * r, ra(0, 6), () => add(new THREE.IcosahedronGeometry(1, 0), TR(0, h * .82, 0, { rx: ra(-.4, .4) }, s, s * ra(.7, 1.1), s * ra(.7, 1.1)), { id: 12, c: ['#8a857a', '#79746a', '#989286', '#6f7a4e'][i & 3], w: 1, p: 0 })); }
     g(38, 18.6, .06, () => { let y = 3.5; bx(0, y - .8, 0, 2.7, 1, 2.7, W2); bx(0, y + .2, 0, 2.2, .22, 2.2, W2); y += .42; for (const [w, h] of [[1.62, 1.75], [1.42, 1.55], [1.24, 1.4], [1.06, 1.2], [.88, 1]]) { bx(0, y, 0, w, h, w, W1); bx(0, y + h, 0, w + .4, .13, w + .4, W1); add(new THREE.ConeGeometry((w + .3) * .71, .26, 4), TR(0, y + h + .24, 0, { ry: PI / 4 }), W2); y += h + .28; } lathe([[.34, 0], [.2, .16], [.24, .3], [.36, .52], [.34, .74], [.2, 1.05], [.08, 1.35], [.001, 1.6]], 0, y - .1, 0, W1, 9); });
@@ -112,7 +112,7 @@ dung(C, A) { const o = tamO([70, 312], A); if (xaHo(o) > XA_BO) return; const { 
     A.tuong([[68, 333.5], [67.9, 324.4], [69.2, 316], [72.7, 305.4], [76.2, 298.5], [82.1, 288.8], [74.7, 284], [68.1, 294.4], [64.1, 302.6], [60.6, 313.2], [59, 323.7], [58.7, 333.4], [59.9, 344.8], [69.1, 343.5]].map(G), .34); for (const [x, z] of [[75.3, 291.4], [70.5, 299], [67, 306], [65, 313], [63.7, 321], [63.4, 329], [64, 338]]) A.chan(x - 70, z - 312, 4.2); } } });
 
 /* ---- Quanh hồ: mặt nước, bờ kè, cây, đèn, ghế, dãy nhà bờ bên kia ---- */
-MOC.push({ the: VT.bo, ten: 'Bờ hồ Hoàn Kiếm', xa: 500,
+MOC.push({ khu: 'ho-guom', the: VT.bo, ten: 'Bờ hồ Hoàn Kiếm', xa: 500,
 dung(C, A) { const o = tamO(VT.bo, A); if (xaHo(o) > XA_BO) return; const { THREE, V, M4, TR, add, at, bx, cy, sp, limb, poly, UB, RX } = C, { mot } = nghe(C), [X0, Z0] = A.the, S = (x, z) => [x - VT.bo[0], z - VT.bo[1]], xaO = (x, z) => hypot(x - o[0], z - o[1]), D = window.KHUDAT;
   const mau = (t, l) => '#' + t.map(v => round(max(0, min(1, v * l)) * 255).toString(16).padStart(2, '0')).join('');
   mot(() => { add(new THREE.ShapeGeometry(poly(HO.map(q => S(...q)).map(q => [q[0], -q[1]]))), M4().makeTranslation(0, MN, 0).multiply(C.up), { id: 22, c: '#3d5648', r: 1, w: 0 }); // mặt nước: chất liệu 22 trong ma/khu-chung.js

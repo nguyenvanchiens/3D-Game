@@ -3,13 +3,19 @@ self.window = self; const mk = t => URL.createObjectURL(new Blob([t], { type: 't
 self.document = { getElementById: gia, querySelector: gia, createElement: () => new OffscreenCanvas(1, 1), fonts: self.fonts }; self.matchMedia = () => ({ matches: false });
 const phong = L => Promise.all(L.map(async ([src, weight, unicodeRange]) => { try { const f = new FontFace('Be Vietnam Pro', src, { weight, unicodeRange }); await f.load(); self.fonts.add(f); } catch (e) { /* thiếu phông thì dùng chữ thường */ } }));
 // luồng này sống suốt: ô sau dựng bằng chính mã đã chạy nóng ở ô trước nên nhanh hơn hẳn; mỗi lần chỉ xoá dữ liệu của ô cũ
-let san = null; const xoa = () => { for (const k of ['NGHE', 'MOC', 'KHU', 'MUC', 'THUA', 'KHUDAT', 'TN', 'DIACHI']) delete self[k]; };
-onmessage = async e => { const m = e.data; try {
+let san = null; const KHOTAY = new Map(); const xoa = () => { for (const k of ['NGHE', 'MOC', 'KHU', 'MUC', 'THUA', 'KHUDAT', 'TN', 'CAYXA', 'NHAXA', 'DIACHI', 'TAYID', 'LOC']) delete self[k]; };
+const DOI = new Map(); // khu vẽ tay đang được luồng phụ dựng giúp (chỉ lúc mở trang)
+onmessage = async e => { const m = e.data; if (m.napTay) { DOI.get(m.napTay)?.ok(m.k); return; } for (const id of m.nho || []) { const d = {}; d.p = new Promise(r => { d.ok = r; }); DOI.set(id, d); } try {
   xoa(); Object.assign(self, m.bien);
   if (m.anh) { const pix = async (src, S) => { const b = await createImageBitmap(await (await fetch(src)).blob()), c = new OffscreenCanvas(S, S), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; }, xep = async (L, S) => { let t = 0; for (let q = S; q; q >>= 1) t += q * q * 4; const d = new Uint8Array(t * L.length); for (let i = 0; i < L.length; i++) d.set(typeof L[i] === 'string' ? await pix(L[i], S) : L[i], i * S * S * 4);
       // các cỡ thu nhỏ tính sẵn ở đây, nối tiếp sau cỡ gốc, để card không phải tính một lèo làm khựng khung đang đi
       let o = 0; for (let q = S; q > 1; q >>= 1) { const h = q >> 1, r = q * 4; let w = o + q * q * 4 * L.length; for (let i = 0; i < L.length; i++, o += q * r) for (let y = 0; y < h; y++) { let p = o + 2 * y * r; for (let x = 0; x < h; x++, p += 4) for (let c = 0; c < 4; c++, p++, w++) d[w] = d[p] + d[p + 4] + d[p + r] + d[p + r + 4] + 2 >> 2; } } return d; };
     await phong(m.phong); (0, eval)(m.ma[0]); const h = HQ.lop().map(c => c.getContext('2d').getImageData(0, 0, 512, 512).data), kq = [await xep(CL.d, 1024), await xep(CL.n, m.anh), await xep(CL.mo, 512), await xep([...h, ...DO.L], 512), new Uint8Array((await pix(CL.la, 1024)).buffer)]; postMessage({ anh: kq }, kq.map(a => a.buffer)); return; }
   san ||= (async () => { const t3 = mk(m.thu[0]), [THREE, u] = await Promise.all([import(t3), import(mk(m.thu[1].replace(/from 'three'/, `from '${t3}'`))), phong(m.phong)]); return { THREE, mergeVertices: u.mergeVertices, OrbitControls: null }; })();
-  self.THO = { ...await san, gui: (d, t) => { self.KHU = self.KHUDAT = null; postMessage({ nha: d }, t); } }; for (const t of m.ma) (0, eval)(t);
+  const thu = await san, dung = (bien, ma, loc) => new Promise(ok => { xoa(); Object.assign(self, bien); self.LOC = loc; self.THO = { ...thu, gui: (d, t) => { self.KHU = self.KHUDAT = null; ok([d, t]); } }; for (const t of ma) (0, eval)(t); }), T = [];
+  // khu vẽ tay nào chạm tới ô này thì dựng (một lần, giữ lại dùng cho các ô quanh đó) rồi ghép vào
+  const mot = async t => (await dung({ ...m.bien, MUC: undefined, CAYXA: undefined, NHAXA: undefined, TAYID: undefined, DIACHI: '', ...t.bien }, t.ma, GHEP.loc.tay(t.q)))[0];
+  if (m.chiTay) { const k = await mot(m.chiTay); postMessage({ tayXong: m.chiTay.id, k }, GHEP.dem(k)); return; }
+  const giu = (id, k) => { KHOTAY.delete(id); KHOTAY.set(id, k); while (KHOTAY.size > 2) KHOTAY.delete(KHOTAY.keys().next().value); return k; }, tay = m.tay || []; for (const t of tay) if (!DOI.has(t.id)) T.push([t.q, giu(t.id, KHOTAY.get(t.id) || await mot(t))]);
+  const [d] = await dung(m.bien, m.ma, GHEP.loc.o(tay.map(t => t.q))); for (const t of tay) if (DOI.has(t.id)) { T.push([t.q, giu(t.id, await DOI.get(t.id).p)]); DOI.delete(t.id); } if (T.length) GHEP.ghep(d, T); GHEP.bot(d); postMessage({ nha: d }, GHEP.dem(d));
 } catch (x) { console.error(x); postMessage({ chu: 'Không dựng được phố: ' + x.message }); } };

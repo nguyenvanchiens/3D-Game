@@ -1,0 +1,32 @@
+# Phố cổ Hà Nội 3D
+
+Bản đồ 3D khu phố cổ Hà Nội, đi bộ ở góc nhìn thứ nhất. Nhà, phố, cây và hàng quán đều vẽ bằng mã (three.js 0.170). Đường, tên phố và nền nhà lấy từ OpenStreetMap.
+
+## Mở xem
+
+Tải kho về, mở `index.html` bằng Chrome hoặc Edge. Không cần cài gì, không cần mạng, không cần máy chủ. Trình duyệt phải bật "Tăng tốc phần cứng".
+
+- Mở ra là chế độ ngắm cảnh: kéo để xoay, lăn chuột để lại gần.
+- Bấm **Đi dạo** để đi bộ: phím W A S D, chuột để nhìn, giữ Shift để đi nhanh, Esc để thôi.
+- Phím M mở bản đồ để chọn phố.
+
+## Hai bản trong kho
+
+| Bản | Lấy ở đâu | Tình trạng |
+|---|---|---|
+| Đang làm | nhánh `main` | Đi tới đâu phố không còn đổi theo ở đoạn 1. Chạy nhanh vẫn phải chờ. |
+| Ổn định | thẻ `ban-on-dinh` | Bản ngày 27/12/2026, còn hiện tượng phố đổi khi vào 5 khu vẽ tay. |
+
+Lấy bản ổn định: `git checkout ban-on-dinh`. Quay về bản đang làm: `git checkout main`.
+
+## Tài liệu
+
+- [VIEC-CON-LAI.md](VIEC-CON-LAI.md): mọi việc chưa xong, theo thứ tự nên làm.
+- [CLAUDE.md](CLAUDE.md): yêu cầu của dự án, cấu trúc mã, cách sửa và cách kiểm tra. Claude Code tự đọc tệp này khi mở thư mục.
+- [tools/HUONG-DAN-NGHE.md](tools/HUONG-DAN-NGHE.md): quy ước vẽ phố nghề và công trình.
+
+## Nguồn dữ liệu
+
+- Đường, nhà, hồ, cây: © những người đóng góp OpenStreetMap, giấy phép ODbL.
+- Bề mặt và một số đồ vật quét 3D: Poly Haven, CC0.
+- three.js: giấy phép MIT. Phông Be Vietnam Pro: giấy phép OFL. Bản giấy phép nằm trong `ma/thu-vien/`.

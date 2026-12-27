@@ -16,12 +16,7 @@ laCam: (q, big) => q.x < 44 && q.x > -4 && Math.abs(q.z + .4 * (q.x - 4) * -.24)
 nguoc: 1.79, moHet: 1, suong: .0015, gio0: 'Buổi sáng', bong: { c: [12, 8, 2], r: 62, tr: 92, xa: 260 }, tam: [48, 8], xa: { mat: 92, ky: 50, hong: 78, san: 120 }, nen: 420, ngam: [-60, 80, 1, 26, -28, 34],
 nac: [7.35, 13.3, 18.95, 24.2, 29.35, 31.6],
 // vữa xám trăm năm: vệt nước mưa đen chảy dọc, đậm nhất ngay dưới các gờ
-vatLieu: `else if(id==17.){vec2 us=vec2(1.,-1.)/3.3,u=q*us+vC.rb*7.;vec3 a1=tx(5.,u,us)/uAv[5],nr=nm(5.,u,us);float lum=dot(a1,vec3(.33));c*=max(.55+.45*lum,.1)*(.86+.28*n0.r);bmp=(nr.xy*2.-1.)*1.1;rough=max(.75,nr.z);
- float s1=no(q,vec2(1.15,.04),vec2(vC.g*3.,0.)).r,s2=no(q,vec2(3.1,.10),vec2(0.,.4)).g,s3=no(q,vec2(.27,.05),vec2(.2,vC.b*2.)).r,led=0.;` + [7.35, 13.3, 18.95, 24.2, 29.35, 31.6].map(y => `led=max(led,smoothstep(3.4,0.,${y}-P.y)*smoothstep(-.02,.02,${y}-P.y));`).join('') + `if(P.x<-7.)led=0.;
- float d=smoothstep(.40,.66,s1*.40+s2*.24+s3*.36+led*.13+.004*P.y);d=max(d,.8*smoothstep(.5,.95,N.y));d=max(d,.75*smoothstep(.45,.10,vo.a));d=max(d,.6*smoothstep(1.4,0.,P.y)*(.3+n3.r));
- c=mix(c,c*vec3(.205,.205,.20),clamp(d,0.,1.)*w*.93);c=mix(c,vec3(.50,.47,.40)*(.7+.5*n3.r),.45*w*(1.-d)*smoothstep(.52,.70,no(q,vec2(.5,.16),vec2(.7,.1)).g));c=mix(c,vec3(.07,.085,.045),.3*w*smoothstep(.60,.78,n3.g*.6+n0.g*.5)*smoothstep(3.,0.,P.y));
- // tối (như Giáng sinh 2026): đèn ấm giấu trong từng hốc cửa, tường chỉ hắt sáng nhẹ từ dưới lên
- if(P.x<3.&&P.y>.9){float mat=smoothstep(-9.,-3.,P.x),up=.4+.6*max(N.x,abs(N.z)*.7),h=(.30+.9*exp(-max(P.y-1.,0.)*.12))*mix(.35,1.,mat);vec3 am=vec3(1.,.62,.27);float t=fract((P.y-.9)/5.9);e+=c*uN*am*(up*h*.62+(p1>.2?(p1>.9?5.2:p1>.7?1.7:2.1)*exp(-t*2.1)*mix(.25,1.,mat):0.));}}`,
+get vatLieu() { return window.VLT?.rieng['nha-tho'] || ''; }, // ma/khu-tay.js
 gio: { 'Buổi sáng': () => ({ sun: [.80, .50, .42] }), 'Chiều muộn': lin => ({ sun: [.34, .42, .80], sc: lin('#ffc890', 4.2) }), 'Tối': lin => ({ z: lin('#2a3a6c', .75), h: lin('#574f66', .62), g: lin('#8a6a4a', .3) }) },
 bien: [
   ['CÀ PHÊ NHÀ THỜ', 'Nâu đá, đen đá, bạc xỉu', '#3a2618', '#f1dcae', 'caphe', 1], ['LỤA TƠ TẰM', 'Khăn, áo dài, may đo lấy ngay', '#6d1b3a', '#f6e3c2', 'maydo', 1], ['TRÀ CHANH', 'Hạt hướng dương, nem chua rán', '#1f6b3c', '#fff6c8', 'trachanh', 0], ['QUÀ LƯU NIỆM', 'Nón lá, đèn lồng, tranh, gốm', '#b5321f', '#fff0cf', 'luuniem', 0],

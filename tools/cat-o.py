@@ -17,6 +17,7 @@ Q = Polygon([(a * 10, b * 10) for a, b in pr(D['quarter'])]).buffer(9)
 # nối thêm các phố dẫn sang Nhà thờ, Hồ Gươm và Hàng Than (ngoài ranh giới phố cổ nhưng đi bộ liền nhau)
 Q = unary_union([Q] + [Polygon(p).buffer(4) for p in ([(-409, 447), (-330, 560), (-300, 660), (-130, 700), (76, 700), (100, 640), (95, 500), (80, 390), (100, 240), (87, 180), (-20, 235), (-142, 287)], [(87, 180), (346, 192), (520, 153), (563, 148), (620, 300), (580, 330), (440, 320), (420, 420), (360, 420), (300, 290), (170, 260), (100, 250)], [(-345, -645), (-61, -732), (-150, -830), (-290, -920), (-370, -900)])]).buffer(3).buffer(-3); Q = Polygon(Q.exterior)
 VUNG = Q.buffer(230)
+OHO = ('2_4', '2_5', '3_5', '4_5'); KHO_ = box(174, 251, 412, 459) # bốn ô phủ phần hồ, đền Ngọc Sơn và quảng trường của khu vẽ tay Hồ Gươm: ngoài ranh giới phố cổ nhưng vẫn đi được
 TEP = os.path.join(S, 'o-chuan.pkl'); GIU = 'HO VUON nha duong HE cot bien cay anh cao x0 z0 W H M DS'.split()
 if sys.argv[2] == 'chuan':
     # ---- đường: bề rộng lòng đường suy từ khoảng hở thật giữa hai dãy nhà
@@ -194,8 +195,10 @@ if sys.argv[2] == 'chuan':
             loi_ = box(i * CO, j * CO, (i + 1) * CO, (j + 1) * CO); d_ = di.intersection(loi_).difference(UN)
             if d_.area < 25: continue
             DS[f'{i}_{j}'] = [round(d_.area), sorted({d['n'] for d in duong if d['n'] and d['L'].intersection(loi_).length > 6})]
+    for q in OHO: DS.setdefault(q, [60, []])
     print('so o', len(DS), 'm2 di duoc', sum(v[0] for v in DS.values()))
-    PH = {}; DG = []; TX = sorted({d['n'] for d in duong if d['n']})
+    PH = {}; DG = [[30, 1, '', 260, 360, 214, 355, 203, 356]]; # cầu Thê Húc không có trong mạng đường của tools/data.js
+    TX = sorted({d['n'] for d in duong if d['n']})
     for n in TX: # điểm giữa từng phố (phần nằm trong khu) để chọn phố trên bản đồ là tới đúng chỗ
         g = unary_union([d['L'] for d in duong if d['n'] == n]).intersection(Q); g = linemerge(g) if g.geom_type == 'MultiLineString' else g; L = max(getattr(g, 'geoms', [g]), key=lambda e: e.length)
         if L.length < 12: continue
@@ -206,6 +209,7 @@ if sys.argv[2] == 'chuan':
     open(os.path.join(RA, 'ds.js'), 'w', encoding='utf-8', newline='').write('// Danh sách ô của tools/cat-o.py: [m2 đi được, các phố trong ô]\nwindow.DSO=' + json.dumps(dict(co=CO, le=LE, o=DS, p=PH, d=DG, nuoc=[[round(v / 10) for v in w[1]] for w in D['water'] if w[0] == 2], q=[[round(a), round(b)] for a, b in Q.simplify(1.5).exterior.coords]), ensure_ascii=False, separators=(',', ':')) + ';\n'); moc_('xong'); sys.exit()
 globals().update(pickle.load(open(TEP, 'rb')))
 di = unary_union([d['L'].buffer(1.2 if d['ft'] else d['w'] / 2 + 1) for d in duong]).intersection(Q); TREN = lambda a, b: anh[int((b - z0) * M), int((a - x0) * M)] >= 0; DIP = prep(di)
+for q in OHO: DS.setdefault(q, [60, []])
 CHON = sys.argv[3:]; CHON = [k for q, k in enumerate(DS) if q % int(CHON[0].split('/')[1]) == int(CHON[0].split('/')[0])] if '/' in CHON[0] else CHON
 GOC = np.arange(720) * 2 * math.pi / 720; BUOC = np.arange(1, 480) * .5; RX, RZ = np.cos(GOC)[:, None] * BUOC, np.sin(GOC)[:, None] * BUOC
 def nhin(x, z):
@@ -217,7 +221,7 @@ for id_, (dt, tn) in DS.items():
     i, j = map(int, id_.split('_')); o = ((i + .5) * CO, (j + .5) * CO); k = CO / 2 + LE; o_ = box(o[0] - k, o[1] - k, o[0] + k, o[1] + k); thay = {}; tren = set(); n_ = 0
     for a in np.arange(o[0] - k + 1, o[0] + k, 4.5):
         for b in np.arange(o[1] - k + 1, o[1] + k, 4.5):
-            if TREN(a, b) or not DIP.contains(Point(a, b)): continue
+            if TREN(a, b) or not (DIP.contains(Point(a, b)) or id_ in OHO and KHO_.contains(Point(a, b))): continue
             n_ += 1; tr, mo = nhin(a, b); tren.update(mo.tolist())
             for q in tr.tolist(): thay.setdefault(q, []).append((a, b))
     thua = []; muc = []; VX = box(o[0] - k - 45, o[1] - k - 45, o[0] + k + 45, o[1] + k + 45)

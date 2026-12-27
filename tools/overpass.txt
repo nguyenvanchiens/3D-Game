@@ -1,0 +1,15 @@
+[out:json][timeout:150];
+(
+way["building"](21.0240,105.8425,21.0440,105.8600);
+relation["building"](21.0240,105.8425,21.0440,105.8600);
+way["highway"](21.0240,105.8425,21.0440,105.8640);
+way["natural"~"water|sand|wood"](21.0240,105.8425,21.0480,105.8680);
+relation["natural"="water"](21.0240,105.8425,21.0480,105.8680);
+way["leisure"~"park|garden"](21.0240,105.8425,21.0440,105.8620);
+way["landuse"~"grass|farmland|meadow|orchard"](21.0240,105.8425,21.0480,105.8680);
+way["railway"="rail"](21.0240,105.8425,21.0480,105.8680);
+node["natural"="tree"](21.0240,105.8425,21.0440,105.8600);
+node["name"~"Mã Mây|Kim Ngân|Nhà cổ|Bích họa|bích họa|Bạch Mã|Tạ Hiện"](21.0240,105.8425,21.0440,105.8600);
+node["addr:housenumber"="87"](21.0240,105.8425,21.0440,105.8600);
+);
+out body geom;
