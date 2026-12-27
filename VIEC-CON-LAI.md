@@ -1,6 +1,6 @@
 # Việc còn lại
 
-Cập nhật 27/12/2026. Làm từ trên xuống, xong hẳn một đoạn mới sang đoạn sau. Cách chạy và cách kiểm tra: xem [CLAUDE.md](CLAUDE.md).
+Cập nhật 28/12/2026. Làm từ trên xuống, xong hẳn một đoạn mới sang đoạn sau. Cách chạy và cách kiểm tra: xem [CLAUDE.md](CLAUDE.md).
 
 Số đo bên dưới lấy trên máy yếu (Intel UHD 620 / MX130). Sang máy khoẻ, việc đầu tiên là đo lại để có mốc mới.
 
@@ -19,9 +19,37 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
+## Chợ Đồng Xuân và phố Đồng Xuân — LÀM XONG, CHỜ XEM, chưa gộp `main` (28/12/2026)
+
+- [x] Tượng đài "Hà Nội mùa đông 1946" về đúng góc sân phía Hàng Khoai, tựa vào khối nhà, quay ra phố, theo ảnh khánh thành sau tu bổ 18/12/2026. Trước đây đặt sai 5–10 m, sát mép đường. Làm lại nền ba tấm nâu bạc, bệ đá đen, luống cúc, bục biển công trình, bảng đồng, đèn chiếu ban tối.
+- [x] Hai khối nhà đầu hồi lùi về đúng hình nhà trên bản đồ mở, chừa sân ở góc phía Hàng Khoai. Tường ngả màu kem như ảnh.
+- [x] Sân và hè trước chợ lát đá tấm xám, thêm chậu cây vuông, bồn cây, ghế đá, ki-ốt cà phê mái ngói, cột đèn cao ở ngã tư.
+- [x] Cây trước chợ hết tròn như quả bóng; bên tượng đài là bàng Đài Loan tán xếp tầng.
+- [x] Ô tô đỗ có dáng thật; ba xe điện chở khách đỗ gần đầu Hàng Khoai.
+- [x] 19 mặt nhà quanh chợ bị dữ liệu bỏ sót nay là cửa hàng. Bỏ căn nhà do máy xây bù giữa ngã tư. Bỏ lều bạt trên hè đối diện, vì phường đã dẹp vỉa hè từ 11/2025.
+- [x] Bản gọn của chợ (nhìn từ các ô xa) chép lại theo bản mới.
+
+Vẽ theo suy đoán: phía Cầu Đông và hai bên hông chợ (không tìm được ảnh riêng), thứ tự cửa hàng, kích thước tượng (ước theo người đứng cạnh trong ảnh), chỗ đứng chính xác của ki-ốt, cây và cột đèn, số xe đỗ. Lẵng hoa, phông đỏ ngày khánh thành và các tác phẩm lễ hội 14–28/11/2026 là đồ tạm nên không vẽ.
+
+Nguồn: [Người Hà Nội, 18/12/2026](https://nguoihanoi.vn/khanh-thanh-va-gan-bien-cong-trinh-tu-bo-ton-tao-tuong-dai-mua-dong-1946-103793.html), [Mekong Asean, 1/2026](https://mekongasean.vn/cho-dong-xuan-ky-uc-ha-noi-xua-giua-lan-song-thuong-mai-dien-tu-50928.html), [Hà Nội Mới, 11/2026](https://hanoimoi.vn/le-hoi-thiet-ke-sang-tao-ha-noi-2026-de-dong-xuan-bat-nhip-voi-hoi-tho-duong-dai-1766831.html), [Dân trí, 11/2026](https://dantri.com.vn/du-lich/cho-dong-xuan-khoac-ao-moi-trong-nhung-sac-mau-sang-tao-20261114134229047.htm), [VnExpress về vỉa hè](https://e.vnexpress.net/photo/traffic/hanoi-cracks-down-on-sidewalk-clutter-removes-awnings-in-central-ward-4985971.html).
+
+| Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
+|---|---|
+| Phố Đồng Xuân → Hàng Khoai, chạy nhanh, đi / về | 58 / 58 hình mỗi giây, khựng lớn nhất 82 / 68 ms; chiều đi bị ghìm bước 1,6 s ở ranh giới đầu tiên vì vừa mở trang đã chạy |
+| Như trên, đi thường, đi / về | 58 / 59 hình mỗi giây; ngoài cú Chrome tự khựng ở giây 120 (316 / 377 ms) có một cú 218 ms, đo lại quãng đó chỉ còn 87 ms |
+| Phố Cầu Đông, chạy nhanh, đi / về | 57 / 57 hình mỗi giây, khựng lớn nhất 91 / 77 ms |
+| Sân tượng đài, đi thường, đi / về | tới nơi, không kẹt, khựng lớn nhất 68 / 61 ms |
+| Trong chợ | 59 hình mỗi giây. Dò va chạm: mọi lối giữa các sạp đều vào được. Bài tự đi chưa đi trọn vì chỉ biết đi thẳng nên mắc ở góc sạp |
+| Đoạn 1 chạy lại, đi / về | 57 / 58 hình mỗi giây, khựng lớn nhất 85 / 92 ms |
+| 18 ranh giới ở ba phố, sáng / chiều / tối | cao nhất 1,7 / 1,3 / 0,7 % |
+| Dung lượng 5 ô quanh chợ | 1575 MB, bản trước 1717 MB; ô nào cũng nhẹ hơn |
+| Số tam giác vẽ bóng, 5 ô | 706 triệu, bản trước 699 triệu (hơn khoảng 1 %) |
+
+Dung lượng giảm nhờ gộp đỉnh trùng của giày, quần áo treo và chồng bát; trước đó một tiệm giày nặng gấp nhiều lần quán khác.
+
 ## Phố Hàng Chiếu — XONG, đã gộp `main` (28/12/2026)
 
-Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, cũng đã được duyệt và gộp. Khu tiếp theo chờ chủ dự án chọn; làm xong thì đưa xem trước, chưa được duyệt thì không gộp `main`.
+Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, cũng đã được duyệt và gộp. Khu thứ ba là chợ Đồng Xuân (mục ngay trên). Khu nào chưa được duyệt thì không gộp `main`.
 
 - [x] Hàng cây già hai bên nghiêng ra lòng đường, tán chạm nhau thành vòm, nắng lọt xuống thành đốm.
 - [x] Tim đường vạch vàng nét đứt, hai mép vạch trắng, vạch sang đường ở đầu tây.
