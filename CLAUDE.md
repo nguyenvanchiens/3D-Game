@@ -83,9 +83,12 @@ Cần Node 22 trở lên và Chrome. Chrome nằm chỗ khác thì đặt biến
     # cố tình làm hỏng luồng dựng, xem trang có tự gượng dậy không
     node kiem-tra/hong.mjs
 
+    # bộ nhớ có tăng mãi khi đi qua nhiều ô không (số của iframe phải lên xuống quanh một mức)
+    node kiem-tra/ro.mjs 16
+
     # tự đi hết đoạn 1; số 1 là chạy nhanh, số 0 là đi thường (khi đó cho 200 giây)
     node kiem-tra/tour3.mjs anh-thu di 110 1 "159,-364.6" "81,-351" "-3,-337.4" "-87,-322.8" "-114,-333" "-153.7,-417.3"
 
-`tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` và `ranh-loat` cần lệnh ép bước sang ô kế; lệnh đó không có trong trang thật, `kiem-tra/khung-do.mjs` tự tạo bản trang tạm rồi xoá. Nếu `ranh` in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
+`THANG=1` trước `tour3` thì đi thẳng qua các điểm đã cho, không theo tim đường (cho cầu, cổng, trong chợ). `tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` và `ranh-loat` cần lệnh ép bước sang ô kế; lệnh đó không có trong trang thật, `kiem-tra/khung-do.mjs` tự tạo bản trang tạm rồi xoá. Nếu `ranh` in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
 
-Kinh nghiệm: đo bằng số hình vẽ thật, không bằng nhịp trình duyệt. Luôn xem ảnh chụp lúc đang đi, không chỉ lúc đứng yên. Đo cũ và mới xen kẽ, khi máy không làm việc khác.
+Kinh nghiệm: đo bằng số hình vẽ thật, không bằng nhịp trình duyệt. Chrome tự khựng hai cú 110–220 ms đúng 120 giây sau khi bật, kể cả ở trang trống; `tour3` có ghi chú các cú đó. Khựng lớn mà `tour3` báo trang "rảnh" thì đo lại lúc máy không chạy gì khác rồi hãy kết luận. Luôn xem ảnh chụp lúc đang đi, không chỉ lúc đứng yên. Đo cũ và mới xen kẽ, khi máy không làm việc khác.
