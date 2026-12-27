@@ -38,9 +38,9 @@ def cay_ho():
     H = lay(r'\nHO: ', m); H = [(H[i] / 10, H[i + 1] / 10) for i in range(0, len(H), 2)]
     for k in K: # cây phố ở sát bờ hồ mà danh sách quanh hồ chưa có
         if k not in T and min(math.hypot(k[0] - h[0], k[1] - h[1]) for h in H) < 24: T[k] = 1
-    for (x, z), l in T.items(): l = 1 if l == 9 else l; v = math.sin(x * 12.9898 + z * 78.233) * 43758.5453; r.append([x, z, l, round((8.5 + 5.5 * (v - math.floor(v))) / (13, 14, 12, 11)[l], 2)])
+    for (x, z), l in T.items(): l = 1 if l == 9 else l; v = math.sin(x * 12.9898 + z * 78.233) * 43758.5453; r.append([x, z, l, round((8.5 + 5.5 * (v - math.floor(v))) / (13, 14, 12, 11)[l], 2), 1]) # 1: cây phố; ho: bờ hồ
     print('cây hồ', len(r), 'cây, bỏ', bo, 'cây lọt vào nhà hoặc giữa đường')
-    return 'window.CAYHO=' + json.dumps({'cay': r, 'bu': [[B[i] / 10, B[i + 1] / 10, B[i + 2] / 100] for i in range(0, len(B), 3)]}, separators=(',', ':')) + ';\n'
+    return 'window.CAYHO=' + json.dumps({'ho': H, 'cay': r, 'bu': [[B[i] / 10, B[i + 1] / 10, B[i + 2] / 100] for i in range(0, len(B), 3)]}, separators=(',', ':')) + ';\n'
 CH = cay_ho(); open(os.path.join(G, 'khu', 'cay-ho.js'), 'w', encoding='utf-8', newline='').write('// Tạo bởi tools/dong-goi.py, đừng sửa tay. Lúc dựng thì lấy từ ma/goi.js; tệp này để ma/khung.js biết cây nào khu Hồ Gươm đã trồng, và cho tools/xem-o.html.\n' + CH); r['khu/ho-guom'] = CH + r['khu/ho-guom']; r['moc'] = [CH + f if 'Bờ hồ Hoàn Kiếm' in f else f for f in r['moc']]
 import base64 # thư viện và phông chữ để sẵn trong máy (ma/thu-vien), mở trang không cần mạng
 T = os.path.join(G, 'ma', 'thu-vien'); r['thu'] = [open(os.path.join(T, f), encoding='utf-8').read() for f in ('three.module.min.js', 'BufferGeometryUtils.js')]

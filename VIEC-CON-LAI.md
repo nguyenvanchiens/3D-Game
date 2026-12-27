@@ -75,12 +75,38 @@ Không chỗ nào phải chờ, nhảy, kẹt. 21 ranh giới hai chiều 0,2–
 - [x] Đi thường và chạy nhanh hai chiều, xem ba buổi.
 - [x] Đạt đủ tiêu chuẩn.
 
-## Đoạn 4: Hồ Gươm
+## Đoạn 4: Hồ Gươm — ĐẠT (27/12/2026)
 
-- [ ] **Bờ tây (Lê Thái Tổ): ranh giới đổi 34,6 % khi đi từ ô 1_7 sang 1_6.** Độ dày tán cây và màu nước hai bên khác nhau, do khu vẽ tay Hồ Gươm không ghép vào các ô bờ tây (`BOTAY` trong `ma/khung.js`).
-- [ ] Thử đi bộ lên cầu Thê Húc và vào đền Ngọc Sơn.
-- [ ] Đi thường và chạy nhanh quanh hồ, xem ba buổi.
-- [ ] Đạt đủ tiêu chuẩn, ghi kết quả đo.
+| Phép đo | Lê Thái Tổ | Đinh Tiên Hoàng | Cầu Gỗ, Hàng Dầu (bắc hồ) |
+|---|---|---|---|
+| Chạy nhanh, đi / về: khựng lớn nhất | 95 / 102 ms | 101 / 199 ms (*) | 84 / 77 ms |
+| Đi thường, đi / về: khựng lớn nhất | 107 / 103 ms | 136 / 114 ms (*) | 153 / 115 ms |
+| Hình vẽ thật mỗi giây | 54–59 | 53–59 | 53–59 |
+| Chi tiết lúc đi so với lúc đứng (`net`) | 61 % | 64 % | Hồ Hoàn Kiếm 60 % |
+
+Không chỗ nào phải chờ, nhảy, kẹt. 0 lỗi. Ảnh ba buổi đã xem.
+
+(*) Hai lượt đo trước đó, lúc máy đang chạy một chương trình khác, có vài cú khựng 0,2–3 giây khi trang không làm gì. Đo xen kẽ với bản cũ thì hai bản như nhau, và một bộ ghi độc lập cũng thấy cả máy bị khựng, nên lấy số của lượt đo lại.
+
+| Ranh giới quanh hồ | Trước | Sau |
+|---|---|---|
+| Buổi sáng, 55 chỗ hai chiều | nặng nhất 34,6 % (1_7 → 1_6) | 0–3,0 %; riêng 1_7 → 1_6 còn 0,6 % |
+| Buổi tối, 43 chỗ hai chiều | nặng nhất 10,8 % (0_3 → 1_2) | 0–1,5 % |
+
+`net` ở đây thấp hơn các đoạn khác vì gần nửa hình là tán lá; mở ảnh chụp lúc đang đi thì lá, chữ biển, gờ nhà đều nét. Dung lượng 12 ô quanh hồ: 10 ô nhẹ đi (nhiều nhất 1_6 từ 94 còn 52 MB), hai ô 3_3 và 4_4 nặng thêm 2 MB.
+
+- [x] Bờ tây: cây quanh hồ nay lấy từ một danh sách, vẽ bằng một bộ hình (`TRONGHO` trong `ma/pho-chung.js`) ở cả khu vẽ tay lẫn bản gọn.
+- [x] Buổi tối hai ô kề nhau chọn cùng một bộ đèn (trước đây mỗi ô chỉ biết đèn trong 20 m ngoài mép).
+- [x] Đi bộ lên cầu Thê Húc, vào đền Ngọc Sơn rồi quay ra: thông suốt, khựng 43 ms.
+- [x] Đinh Tiên Hoàng từng có một bức tường vô hình ở z ≈ 459, và rào "Phố đi bộ" bịt kín lối: đã sửa.
+- [x] Bờ đông buổi tối từng tối đen dù cột đèn cầu đang sáng: nay cột đèn ven bờ và mặt phố có ánh sáng thật. Hàng cột đèn đứng giữa lòng đường Đinh Tiên Hoàng: đã đẩy ra vỉa hè.
+- [x] Bỏ bậc gạch ở quảng trường phía đông: không tìm được căn cứ, lại không có vật cản.
+- [x] Đi thường và chạy nhanh quanh hồ, xem ba buổi.
+- [x] Đạt đủ tiêu chuẩn.
+
+Một chỗ bài `ranh-loat` không đo được: góc chung của ba ô 2_2, 2_3, 3_3 (3_3 → 3_2 tại 260, 254), vì bài đo ép sang ô khác với ô trang đang chuẩn bị. Đã đi bộ vòng quanh góc đó: không chờ, không nhảy.
+
+Bản đồ dừng ở z ≈ 536 trên Đinh Tiên Hoàng và z ≈ 788 trên Lê Thái Tổ; đi quá là hết phố.
 
 ## Đoạn 5: các phố còn lại
 
