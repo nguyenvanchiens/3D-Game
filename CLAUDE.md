@@ -38,6 +38,8 @@ Trang có một khung con giữ ba cảnh (`SOCHO`): một ô đang đi, hai ô 
 
 Cây phải giống hệt nhau ở mọi ô, nếu không thì bước qua ranh giới là thấy đổi. Cây phố lọc một lần trong `cayThua` (`ma/khung.js`). Cây, bụi quanh Hồ Gươm lấy từ một danh sách `CAYHO` do `tools/dong-goi.py` tạo ra, và vẽ bằng một bộ hình `CAYTAN` (`ma/pho-chung.js`) cho cả khu vẽ tay lẫn bản gọn.
 
+Phố làm kỹ theo ảnh (hiện có Hàng Chiếu) khai thêm trong `khu/nghe/*.js`: `vach` là vạch sơn theo mét dọc tim đường, `day: 1` là bó cáp đen dày, `mat` là giữa mặt tiền những nhà bị dữ liệu bỏ sót cửa hàng, `ngoai` gọi `HQ.bayHe` để bày hàng ra hè. Hàng cây già ngả thành vòm và cây trồng dặm khai ở `VOMCAY` (`ma/khung.js`). Tất cả tính theo toạ độ chung nên hai ô kề nhau vẽ giống nhau.
+
 ## Sửa xong phải đóng gói lại
 
     python tools/dong-goi.py

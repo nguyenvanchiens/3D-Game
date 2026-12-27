@@ -19,9 +19,33 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
-## Phạm vi hiện nay: chỉ cổng Ô Quan Chưởng (chủ dự án đổi ngày 27/12/2026)
+## Phạm vi hiện nay: phố Hàng Chiếu (28/12/2026)
 
-Làm cho đẹp và đúng hẳn **một khu** rồi đưa chủ dự án xem trước. Chưa được duyệt thì không sang khu khác, không gộp `main`. Các phố khác để nguyên như đang có. Đoạn 5 gác lại.
+Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, đã làm xong và **đang chờ xem**. Chưa được duyệt thì không gộp `main`, không sang khu khác.
+
+- [x] Hàng cây già hai bên nghiêng ra lòng đường, tán chạm nhau thành vòm, nắng lọt xuống thành đốm.
+- [x] Tim đường vạch vàng nét đứt, hai mép vạch trắng, vạch sang đường ở đầu tây.
+- [x] Biển và mặt hàng theo ảnh: chiếu cói, chiếu trúc, chiếu nhựa, rèm hạt gỗ, mành tre, túi cói, túi ni lông, băng keo, dây thừng. Hàng bày tràn ra hè, túi và rèm treo dưới mái hiên.
+- [x] Bó cáp đen dày dọc phố.
+- [x] Bốn mặt nhà bị dữ liệu bỏ sót, trước đây là tường xám trống quay ra phố, nay là cửa hàng.
+- [x] Bấm "Chiều muộn" trong lúc đi dạo thì nhà mất bóng râm, bước sang ô kế lại hiện ra. Lỗi này có từ trước ở mọi phố, đã sửa chung.
+
+Vẽ theo suy đoán: chỗ đứng của 16 cây trồng thêm (dữ liệu mở thiếu cây, chỉ theo mật độ trong ảnh), vạch sang đường ở đầu tây, thứ tự các quán, mặt tiền bốn nhà bị sót. Ảnh để so chụp từ 2019 tới 2024, chưa tìm được ảnh 2026 của riêng phố này.
+
+Nguồn: [VOV, 6/2024](https://vov.vn/van-hoa/nhung-con-pho-o-ha-noi-van-giu-duoc-nghe-nhu-ten-goi-post1101181.vov), [Hà Nội Online, 11/2024](https://hanoionline.vn/cuoc-song-nhon-nhip-tren-pho-hang-chieu-282479.htm), [Redsvn, 6/2020](https://redsvn.net/chum-anh-pho-hang-chieu-va-nhung-dieu-thu-vi-khong-phai-ai-cung-biet/), [aFamily, 11/2019](https://afamily.vn/hang-chieu-pho-co-hiem-hoi-con-ban-mat-hang-truyen-thong-nhu-dung-ten-goi-cu-mua-do-coi-la-nhat-dinh-phai-toi-day-20191115162335622.chn), [Wikipedia](https://vi.wikipedia.org/wiki/Ph%E1%BB%91_H%C3%A0ng_Chi%E1%BA%BFu).
+
+| Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
+|---|---|
+| Ô Quan Chưởng → chợ Đồng Xuân, chạy nhanh, đi / về | không chờ, khựng lớn nhất 102 / 104 ms, 55 / 56 hình mỗi giây |
+| Như trên, đi thường, đi / về | không chờ, 58 / 59 hình mỗi giây; ngoài cú Chrome tự khựng ở giây 120 (341 / 186 ms) thì lớn nhất 128 ms |
+| 6 ranh giới trên Hàng Chiếu, sáng / chiều / tối | cao nhất 2,5 / 1,4 / 0,8 % |
+| 11 ranh giới ở các phố cắt ngang, buổi sáng | cao nhất 2,3 % |
+| Dung lượng 5 ô của phố | 1451 MB, bản trước 1486 MB; ô nào cũng nhẹ hơn |
+| Số tam giác 5 ô | 611 triệu, bản trước 610 triệu; hai ô nhỉnh hơn dưới 1 % |
+
+Dung lượng giảm nhờ bỏ những mặt không ai thấy: hai đầu thanh sắt chuồng cọp, đáy hộp hàng, độ mịn lưng túi hàng áp vào kệ. Có một lượt chạy nhanh khựng tới 3,4 s lúc trang rảnh, khi máy đang biên dịch việc khác; đo lại lúc máy yên thì hết.
+
+## Cổng Ô Quan Chưởng — XONG, đã gộp `main` (27/12/2026)
 
 Đã sửa theo ảnh chụp (so từng cặp ảnh ở cùng chỗ đứng, cùng góc nhìn):
 
