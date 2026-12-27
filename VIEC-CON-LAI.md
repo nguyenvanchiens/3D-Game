@@ -19,9 +19,9 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
-## Phạm vi hiện nay: phố Hàng Chiếu (28/12/2026)
+## Phố Hàng Chiếu — XONG, đã gộp `main` (28/12/2026)
 
-Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, đã làm xong và **đang chờ xem**. Chưa được duyệt thì không gộp `main`, không sang khu khác.
+Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, cũng đã được duyệt và gộp. Khu tiếp theo chờ chủ dự án chọn; làm xong thì đưa xem trước, chưa được duyệt thì không gộp `main`.
 
 - [x] Hàng cây già hai bên nghiêng ra lòng đường, tán chạm nhau thành vòm, nắng lọt xuống thành đốm.
 - [x] Tim đường vạch vàng nét đứt, hai mép vạch trắng, vạch sang đường ở đầu tây.
