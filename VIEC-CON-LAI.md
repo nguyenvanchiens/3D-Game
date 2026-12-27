@@ -19,6 +19,34 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
+## Phạm vi hiện nay: chỉ cổng Ô Quan Chưởng (chủ dự án đổi ngày 27/12/2026)
+
+Làm cho đẹp và đúng hẳn **một khu** rồi đưa chủ dự án xem trước. Chưa được duyệt thì không sang khu khác, không gộp `main`. Các phố khác để nguyên như đang có. Đoạn 5 gác lại.
+
+Đã sửa theo ảnh chụp (so từng cặp ảnh ở cùng chỗ đứng, cùng góc nhìn):
+
+- [x] Mặt tây quét vữa kem loang đen, mặt đông để nâu xám; gạch vồ cam cháy lẫn nâu, xám đất; rêu phủ đỉnh tường.
+- [x] Lan can: trụ vuông đầu loe, ô giữa hoa văn lục lăng. Chữ 東河門 bằng mảnh sứ xanh.
+- [x] Hốc cuốn đặt bia đá 1881 chỉ có ở tường bắc; bỏ hốc giả ở tường nam. Bia "đã xếp hạng" đúng cỡ. Biển phụ ghi giờ xe quét đường.
+- [x] Hai ngách lát gạch đỏ, có đèn dưới nhịp cầu, không còn tối om.
+- [x] Cây cổ thụ sát trụ nam, tán trùm cánh nam; bụi cây sau tường bắc; cột đèn cổ xanh lá ở vỉa hè nam.
+- [x] Nhà phía bắc: nhà quét trắng, sau đó là nhà cơi nới có ban công sắt, mái tôn, lưới xanh. Bỏ tấm biển lớn bán chiếu và đôi quang gánh trước cổng vì không tìm thấy trong ảnh nào.
+- [x] Mặt đường buổi sáng hết ngả xanh (đổi chung cho cả bản đồ).
+
+Vẽ theo suy đoán, không có ảnh rõ: hàng quán và chữ trên biển hai bên phố, chi tiết từng ban công, hoa văn đế bia, nhà phía nam sau tán cây, chỗ đặt đèn trong ngách. Ảnh dùng để so chụp đầu năm 2024, chưa tìm được ảnh 2026. Đèn lồng và mây trang trí trong ảnh là đồ Tết nên không vẽ.
+
+Nguồn: [VTC News, ảnh cổng](https://vtcnews.vn/ngam-di-tich-o-quan-chuong-gan-300-nam-tuoi-cua-thu-do-ar851104.html), [VTC News, tên gọi](https://vtcnews.vn/ten-goi-o-quan-chuong-co-y-nghia-gi-ar1033049.html), [Nhân Dân](https://nhandan.vn/cua-o-duy-nhat-con-lai-cua-ha-noi-post837255.html), [Mia](https://mia.vn/cam-nang-du-lich/o-quan-chuong-vet-tich-cuoi-cung-cua-hoang-thanh-thang-long-2791), [Người Hà Nội](https://nguoihanoi.vn/pho-hang-chieu-quan-hoan-kiem-ha-noi-33119.html).
+
+| Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
+|---|---|
+| Đi xuyên vòm giữa và hai ngách | thông suốt, không chờ, khựng lớn nhất 106 ms |
+| Ô Quan Chưởng → Hàng Chiếu → chợ Đồng Xuân, chạy nhanh, đi / về | không chờ, khựng 64 / 89 ms, 57 / 58 hình mỗi giây |
+| Như trên, đi thường, đi / về | không chờ, khựng 169 / 150 ms (cú do Chrome tự khựng ở giây 120), 58 / 59 hình mỗi giây |
+| 16 ranh giới ở bốn phố quanh cổng, buổi sáng | 0,1–2,4 % |
+| Dung lượng 4 ô quanh cổng | 884 MB, bản trước 883 MB |
+
+Có những lượt đo lẫn cú khựng 1,2–3,5 giây lúc trang không làm gì. Đo xen kẽ thì bản cũ cũng bị như vậy, đo lại lúc máy yên thì hết, nên lấy số của lượt đo lại.
+
 ## Đoạn 1: Ô Quan Chưởng → Hàng Chiếu → chợ Đồng Xuân — ĐẠT (27/12/2026)
 
 Đo trên Intel UHD 730, i5-14400, RAM 32 GB, cửa sổ 2048×1160 hệ số 1,25. **Chưa thử trên máy yếu thật.**
@@ -108,20 +136,26 @@ Một chỗ bài `ranh-loat` không đo được: góc chung của ba ô 2_2, 2_
 
 Bản đồ dừng ở z ≈ 536 trên Đinh Tiên Hoàng và z ≈ 788 trên Lê Thái Tổ; đi quá là hết phố.
 
-## Đoạn 5: các phố còn lại
+## Đoạn 5: các phố còn lại — GÁC LẠI
+
+Chạy nhanh 13 lộ trình đã đạt. Ranh giới cả bản đồ buổi sáng: 683/698 chỗ dưới 5 %. Còn 15 chỗ:
+
+- Quán Sứ (số 348, 349), Phùng Hưng bắc (506–509), Hoè Nhai (421): nhà hiện rồi mất, vì `tools/cat-o.py` chỉ tính nhà nhìn từ đường trong ranh.
+- Hàng Vải (432, 433): một mái lớn trùm phố ở một ô, chưa rõ vì sao.
+- Trần Nhật Duật, Hồng Hà, Trần Quang Khải (148, 150, 211, 337, 495, 643): 5,2–7,4 %, nhà ở xa đổi mức chi tiết.
 
 - [ ] Đi thử lần lượt: Hàng Mã, Hàng Đào, Hàng Ngang, Hàng Bạc, Mã Mây, Lãn Ông, Hàng Gai, Hàng Bông, Phùng Hưng và các phố khác. Tìm chỗ phố đổi, phải chờ, nhòe.
 - [ ] Từng cụm phố đạt đủ tiêu chuẩn, ghi kết quả đo.
 
 ## Kiểm tra chưa làm với bản đang làm
 
-- [ ] Đi xuyên qua cổng Ô Quan Chưởng; đi vào trong chợ Đồng Xuân.
+- [x] Đi xuyên qua cổng Ô Quan Chưởng.
+- [ ] Đi vào trong chợ Đồng Xuân.
 - [ ] `tools/xem-o.html` (trang xem riêng một ô, cần mạng): đã sửa theo cách ghép mới nhưng chưa mở thử.
 - [ ] Giao diện máy tính (`kiem-tra/ui.mjs`) và điện thoại (`kiem-tra/dt.mjs`).
 - [ ] Độ nét lúc đang đi (`kiem-tra/net.mjs`).
 
 ## Trước khi thành bản ổn định mới
 
-- [ ] Bỏ `ep: () => sang(nay, sau.id),` trong `ma/khung.js` (chỉ dùng để thử; bài `ranh` cần nó).
 - [ ] Đóng gói lại, chạy lại toàn bộ kiểm tra, gắn thẻ bản ổn định mới.
 - [ ] Viết báo cáo cuối: đoạn nào đạt, số đo, chỗ nào còn yếu, điều gì chưa thử được (nhất là máy yếu).
