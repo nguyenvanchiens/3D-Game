@@ -30,11 +30,13 @@ Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, ca
 | `ma/khu-tay.js`, `ma/noi-den.js` | Vật liệu riêng và vị trí của 5 khu vẽ tay. |
 | `khu/*.js` | 5 khu vẽ tay: Ô Quan Chưởng, Nhà thờ Lớn, Tạ Hiện, chợ Đồng Xuân, Hồ Gươm. |
 | `khu/nghe/`, `khu/moc/` | Phố nghề; công trình riêng. |
-| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js` | Dữ liệu sinh tự động, đừng sửa tay. |
+| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js` | Dữ liệu sinh tự động, đừng sửa tay. |
 | `ma/goi.js` | Bản đóng gói sinh tự động, đừng sửa tay. |
 | `ban-cu/`, `ve-thu/` | Bản đồ đầu tiên và trang chuyển hướng cũ, chỉ để lưu. |
 
-Trang có một khung con với hai chỗ chứa cảnh (`CHO[0..1]`): một ô đang đi, một ô chuẩn bị sẵn. Khu vẽ tay được dựng một lần trong toạ độ riêng rồi ghép vào từng ô nằm gần nó, nên bước qua ranh giới không còn đổi cả phố.
+Trang có một khung con giữ ba cảnh (`SOCHO`): một ô đang đi, hai ô chuẩn bị sẵn. Máy dưới 8 GB, màn hình cảm ứng, hoặc vừa bị mất card đồ hoạ thì chỉ giữ hai. Việc đưa ô lên card chia thành từng nhát nhỏ, mỗi khung hình làm vừa đủ theo giờ máy và giờ card đo được (`lam` trong `ma/canh.js`). Khu vẽ tay được dựng một lần trong toạ độ riêng rồi ghép vào từng ô nằm gần nó, nên bước qua ranh giới không còn đổi cả phố.
+
+Cây phải giống hệt nhau ở mọi ô, nếu không thì bước qua ranh giới là thấy đổi. Cây phố lọc một lần trong `cayThua` (`ma/khung.js`). Cây, bụi quanh Hồ Gươm lấy từ một danh sách `CAYHO` do `tools/dong-goi.py` tạo ra, và vẽ bằng một bộ hình `CAYTAN` (`ma/pho-chung.js`) cho cả khu vẽ tay lẫn bản gọn.
 
 ## Sửa xong phải đóng gói lại
 
@@ -66,9 +68,24 @@ Cần Node 22 trở lên và Chrome. Chrome nằm chỗ khác thì đặt biến
     node kiem-tra/ranh.mjs anh-thu r1 "x=81&z=-351&yaw=-0.17"
     python kiem-tra/so.py r1
 
+    # mọi chỗ một phố cắt ranh giới ô, cả hai chiều, trong một lần mở trang (tên phải đủ chữ "Phố", "Ngõ")
+    node kiem-tra/ranh-loat.mjs t1- 0/1 "Phố Hàng Chiếu" "Phố Đồng Xuân"
+
+    # đi trọn các lộ trình ghi sẵn của từng đoạn, hai chiều; không ghi tên thì in danh sách
+    bash kiem-tra/cac-doan.sh 1 d1 d2th
+
+    # dò mọi tim đường xem có chỗ nào bị chắn, và chụp mỗi ô một ảnh sáng, một ảnh tối
+    node kiem-tra/do-o.mjs 0/1 1_6 0_4
+
+    # dung lượng đưa lên card của từng ô; GOC_=<thư mục bản khác> để so
+    node kiem-tra/nang.mjs 0_-5 1_6
+
+    # cố tình làm hỏng luồng dựng, xem trang có tự gượng dậy không
+    node kiem-tra/hong.mjs
+
     # tự đi hết đoạn 1; số 1 là chạy nhanh, số 0 là đi thường (khi đó cho 200 giây)
     node kiem-tra/tour3.mjs anh-thu di 110 1 "159,-364.6" "81,-351" "-3,-337.4" "-87,-322.8" "-114,-333" "-153.7,-417.3"
 
-`tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` dựa vào `PC.ep` trong `ma/khung.js`; nếu nó in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
+`tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` và `ranh-loat` cần lệnh ép bước sang ô kế; lệnh đó không có trong trang thật, `kiem-tra/khung-do.mjs` tự tạo bản trang tạm rồi xoá. Nếu `ranh` in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
 
 Kinh nghiệm: đo bằng số hình vẽ thật, không bằng nhịp trình duyệt. Luôn xem ảnh chụp lúc đang đi, không chỉ lúc đứng yên. Đo cũ và mới xen kẽ, khi máy không làm việc khác.

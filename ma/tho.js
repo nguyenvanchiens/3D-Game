@@ -18,4 +18,4 @@ onmessage = async e => { const m = e.data; if (m.napTay) { DOI.get(m.napTay)?.ok
   if (m.chiTay) { const k = await mot(m.chiTay); postMessage({ tayXong: m.chiTay.id, k }, GHEP.dem(k)); return; }
   const giu = (id, k) => { KHOTAY.delete(id); KHOTAY.set(id, k); while (KHOTAY.size > 2) KHOTAY.delete(KHOTAY.keys().next().value); return k; }, tay = m.tay || []; for (const t of tay) if (!DOI.has(t.id)) T.push([t.q, giu(t.id, KHOTAY.get(t.id) || await mot(t))]);
   const [d] = await dung(m.bien, m.ma, GHEP.loc.o(tay.map(t => t.q))); for (const t of tay) if (DOI.has(t.id)) { T.push([t.q, giu(t.id, await DOI.get(t.id).p)]); DOI.delete(t.id); } if (T.length) GHEP.ghep(d, T); GHEP.bot(d); postMessage({ nha: d }, GHEP.dem(d));
-} catch (x) { console.error(x); postMessage({ chu: 'Không dựng được phố: ' + x.message }); } };
+} catch (x) { console.error(x); DOI.clear(); postMessage({ hong: 'Không dựng được phố: ' + x.message }); } };

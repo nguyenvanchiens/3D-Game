@@ -4,3 +4,8 @@ anh-thu/
 __pycache__/
 node_modules/
 *.pkl
+do-tam.html
+ma/khung-do-tam.js
+dem-tam.html
+ma/goi-dem.js
+ma/goi-do-tam.js

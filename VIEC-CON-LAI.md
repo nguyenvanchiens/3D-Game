@@ -27,6 +27,7 @@ Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phả
 |---|---|---|
 | `tour3` chạy nhanh, đi / về | không chờ, khựng 104 ms | không chờ, khựng 60 / 66 ms, 82,7 / 82,6 s |
 | `tour3` đi thường, đi / về | | không chờ, khựng 132 / 86 ms |
+| Đo lại sau khi sửa đoạn 2: chạy nhanh, đi / về | | khựng 82 / 76 ms, 57 / 58 hình vẽ thật mỗi giây; 12 ranh giới 0,1–2,2 % |
 | Giả lập máy yếu (card chậm 6 lần, máy chậm 2 lần), chạy nhanh 171 m | phải chờ 3,5 s, ghìm bước 8,9 s | không chờ, ghìm 0,1 s |
 | Ranh giới, 20 chỗ, hai chiều | 0,5–6,3 % | 0,2–2,2 % |
 | Mở trang lần đầu | 7,3–8,1 s | 5,5 s |
@@ -41,12 +42,21 @@ Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phả
 - [x] Cây Hàng Chiếu: chỗ đổi nhiều nhất nay 2,2 %.
 - [x] Kiểm tra lại cả đoạn, đạt đủ tiêu chuẩn.
 
-## Đoạn 2: Tạ Hiện, Hàng Buồm, Lương Ngọc Quyến
+## Đoạn 2: Tạ Hiện, Hàng Buồm, Lương Ngọc Quyến — ĐẠT (27/12/2026)
 
-Đã đo ranh giới đổi 1,1–1,7 %.
+| Phép đo | Tạ Hiện | Hàng Buồm | Lương Ngọc Quyến |
+|---|---|---|---|
+| Chạy nhanh, đi / về: khựng lớn nhất | 87 / 55 ms | 82 / 114 ms | 177 / 99 ms |
+| Chạy nhanh: hình vẽ thật mỗi giây | 59 / 59 | 59 / 57 | 54 / 59 |
+| Đi thường, đi / về: khựng lớn nhất | 76 / 111 ms | 125 / 133 ms (*) | 95 / 93 ms |
+| Chi tiết lúc đi so với lúc đứng (`net`) | 76 % | 88 % | 85 % |
 
-- [ ] Đi thường và chạy nhanh hai chiều, xem ba buổi (buổi tối là cảnh chính).
-- [ ] Đạt đủ tiêu chuẩn, ghi kết quả đo.
+Không chỗ nào phải chờ, nhảy, kẹt. 22 ranh giới hai chiều 0–3,8 %, 0 lỗi. Ảnh ba buổi đã xem. (*) Có một lần 211 ms ở 0,3 giây đầu, đúng lúc bài đo bắt đầu tính đường đi; không lặp lại ở lượt nào khác.
+
+- [x] Lương Ngọc Quyến từng kẹt hẳn ở gần ngã tư Tạ Hiện vì một hàng xe máy đỗ chắn ngang phố: đã xếp dọc mép phố. Một cây đặt tay mọc giữa lòng đường ở đó: đã dời lên vỉa hè.
+- [x] Đầu bắc Tạ Hiện buổi tối đen kịt vì phố không có cột đèn: thêm ánh đèn hắt ra từ các quán.
+- [x] Đi thường và chạy nhanh hai chiều, xem ba buổi.
+- [x] Đạt đủ tiêu chuẩn.
 
 ## Đoạn 3: Nhà thờ Lớn, Lý Quốc Sư
 

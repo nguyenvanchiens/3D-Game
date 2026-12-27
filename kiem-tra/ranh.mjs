@@ -1,4 +1,5 @@
-// Chạy từ thư mục gốc: node kiem-tra/ranh.mjs <nháp> <tên> "truy vấn" : chụp trước/sau khi đổi ô tại cùng một chỗ (<tên>-a.png, <tên>-b.png); cần PC.ep trong ma/khung.js; so bằng so.py
+// Chạy từ thư mục gốc: node kiem-tra/ranh.mjs <nháp> <tên> "truy vấn" : chụp trước/sau khi đổi ô tại cùng một chỗ (<tên>-a.png, <tên>-b.png); khung-do.mjs tạo bản trang tạm có lệnh bước ô; so bằng so.py
+import { trang } from './khung-do.mjs';
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; const GOC = pathToFileURL(process.cwd()).href + '/'; fs.mkdirSync('anh-thu', { recursive: true });
 const S = process.argv[2], cho = ms => new Promise(r => setTimeout(r, ms)), cong = 9900 + Math.floor(Math.random() * 90), hs = path.resolve(S, 'chrome-' + cong);
 const ch = spawn(process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=' + cong, '--user-data-dir=' + hs, '--no-first-run', '--window-size=2048,1160', '--force-device-scale-factor=1.25', 'about:blank'], { stdio: 'ignore' }); process.on('exit', () => ch.kill());
@@ -21,7 +22,7 @@ const anh0 = async n => { await chup(n); };
 const net = b => js(`(async()=>{const i=await createImageBitmap(await(await fetch('data:image/png;base64,${b}')).blob()),W=i.width,H=i.height,c=new OffscreenCanvas(W,H),g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,W,H).data;let s=0,n=0;for(let y=Math.floor(H*.12);y<H*.78;y++)for(let x=2;x<W-2;x++){const o=(y*W+x)*4+1;s+=Math.abs(4*d[o]-d[o-4]-d[o+4]-d[o-W*4]-d[o+W*4]);n++}return +(s/n).toFixed(2)})()`);
 
 
-const [, , , TT, ph] = process.argv; await gui('Page.navigate', { url: GOC + 'index.html?dao=1&' + ph }); console.log('mở', await xong()); const t0 = Date.now();
+const [, , , TT, ph] = process.argv; await gui('Page.navigate', { url: GOC + trang() + '?dao=1&' + ph }); console.log('mở', await xong()); const t0 = Date.now();
 const net2 = async () => { let k; for (k = 0; k < 40; k++) { await cho(400); const q = JSON.parse(await js("JSON.stringify([CHO[dang].G.st(),window.__BAN])", khungS) || '[{}]')[0]; if (q.nA >= 20) break; } return k; };
 console.log('nét a sau', await net2()); await chup(TT + '-a'); let r = '', R; for (let i = 0; i < 90; i++) { r = await js("(()=>{const t=PC.tt();return JSON.stringify([t.nay[0],t.sau&&t.sau[0],t.sau&&t.sau[1],t.vt.map(v=>+v.toFixed(2))])})()"); R = JSON.parse(r); if (R[2]) break; await cho(400); } console.log('ô kế xong sau', (Date.now() - t0) / 1000, r);
 await js("PC.ep()"); await cho(1500); const kb = await net2(); await chup(TT + '-b'); const sau = await js("PC.tt().nay[0]"); console.log(TT, sau === R[0] ? 'KHÔNG HỢP LỆ (vẫn ô cũ)' : 'hợp lệ', R[0], '->', sau, 'nét b sau', kb, 'lỗi', loi.length, [...new Set(loi.map(l => l.replace(/0x\w+/, '')))].slice(0, 5)); ws.close(); ch.kill(); await cho(500); try { fs.rmSync(hs, { recursive: true, force: true }); } catch {} process.exit();
