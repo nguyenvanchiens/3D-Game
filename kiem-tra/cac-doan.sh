@@ -14,6 +14,6 @@ for k in "$@"; do P=(${D[$k]}); [ ${#P[@]} = 0 ] && { echo "KHÔNG CÓ LỘ TRÌ
   G=$(python - "$N" "${P[@]}" <<'PY'
 import sys,math
 v=4.6 if sys.argv[1]=='1' else 2.3; p=[tuple(map(float,a.split(','))) for a in sys.argv[2:]]
-print(int(sum(math.dist(a,b) for a,b in zip(p,p[1:]))*1.25/v+25))
+print(int(sum(math.dist(a,b) for a,b in zip(p,p[1:]))*1.35/v+30))
 PY
 ); bash kiem-tra/di-doan.sh "$k" "$N" "$G" "${P[@]}"; done

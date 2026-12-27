@@ -58,12 +58,22 @@ Không chỗ nào phải chờ, nhảy, kẹt. 22 ranh giới hai chiều 0–3,
 - [x] Đi thường và chạy nhanh hai chiều, xem ba buổi.
 - [x] Đạt đủ tiêu chuẩn.
 
-## Đoạn 3: Nhà thờ Lớn, Lý Quốc Sư
+## Đoạn 3: Nhà thờ Lớn, Lý Quốc Sư — ĐẠT (27/12/2026)
 
-Đã đo ranh giới đổi 2,2 %.
+| Phép đo | Nhà Thờ → Lý Quốc Sư | Nhà Chung → Ấu Triệu |
+|---|---|---|
+| Chạy nhanh, đi / về: khựng lớn nhất | 54 / 78 ms | 93 / 89 ms |
+| Đi thường, đi / về: khựng lớn nhất | 207 / 110 ms (*) | 93 / 79 ms |
+| Hình vẽ thật mỗi giây | 55–59 | 55–59 |
+| Chi tiết lúc đi so với lúc đứng (`net`) | Nhà Thờ 81 %, Lý Quốc Sư 80 % | Nhà Chung 75 %, Ấu Triệu 86 % |
 
-- [ ] Đi thường và chạy nhanh hai chiều, xem ba buổi.
-- [ ] Đạt đủ tiêu chuẩn, ghi kết quả đo.
+Không chỗ nào phải chờ, nhảy, kẹt. 21 ranh giới hai chiều 0,2–2,9 %. Ảnh ba buổi đã xem.
+
+(*) Cú 207 ms ở giây thứ 10 sau khi mở trang là lúc trang dịch sẵn bản mã cho buổi tối. Đã chia việc này thành ba nhát: 11 lượt mở trang sau khi sửa, khựng lớn nhất 107 ms (trước đó có lượt tới 226 ms).
+
+- [x] Đo ranh giới làm lộ một lỗi cũ: hai lệnh dựng ô tới sát nhau thì giẫm lên nhau, ô kế không bao giờ xong. Đã sửa, có bài thử riêng (`kiem-tra/hong.mjs`).
+- [x] Đi thường và chạy nhanh hai chiều, xem ba buổi.
+- [x] Đạt đủ tiêu chuẩn.
 
 ## Đoạn 4: Hồ Gươm
 
