@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phố cổ Hà Nội 3D</title>
+<meta name="claude:search" content="Bản đồ 3D tương tác của khu phố cổ Hà Nội: hơn 12.000 ngôi nhà dựng từ mặt bằng OpenStreetMap, hồ Hoàn Kiếm, cầu Long Biên, Nhà thờ Lớn, chợ Đồng Xuân. Người xem xoay, phóng to, tìm phố, đổi giờ trong ngày từ sáng tới đêm và đi một vòng qua các điểm đến. 3D map of Hanoi Old Quarter, 36 streets, city model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Bản đồ 3D khu phố cổ Hà Nội. Kéo để xoay, cuộn để phóng to."></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<aside id="side">
+  <h1 class="plate"><span>Phố cổ</span>Hà Nội</h1>
+  <div id="find">
+    <input id="q" type="search" placeholder="Tìm phố, đền, chợ…" autocomplete="off" aria-label="Tìm phố hoặc điểm đến" aria-controls="list" aria-expanded="false" role="combobox">
+    <div id="list" role="listbox" hidden></div>
+  </div>
+  <article id="card" aria-live="polite"></article>
+</aside>
+
+<footer id="bar">
+  <button id="tour" type="button">Dạo một vòng</button>
+  <label id="time"><output id="clock" for="hour">15:30</output>
+    <input id="hour" type="range" min="5" max="24" step="0.05" value="15.5" aria-label="Giờ trong ngày"></label>
+  <button id="names" type="button" aria-pressed="true">Tên phố</button>
+  <button id="home" type="button">Toàn cảnh</button>
+</footer>
+<p id="credit">Dữ liệu © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+
+<div id="load"><h2 class="plate"><span>Phố cổ</span>Hà Nội</h2><p id="step" role="status">Đang tải bản đồ…</p></div>
+
+<script src="noi-dung.js"></script>
+<script src="../../tools/data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phố cổ Hà Nội 3D</title>
+<style>
+:root{--men:#17449b;--trang:#fdfdf8;--muc:#1c2433;--bong:0 2px 10px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#c9d3d6;font:500 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:var(--muc)}
+#canh,#lop{position:fixed;inset:0}#canh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#lop{z-index:5;touch-action:none;outline:none;cursor:grab}#lop:active{cursor:grabbing}
+#dau{position:fixed;left:20px;top:20px;z-index:6;display:flex;align-items:flex-start;gap:8px;max-width:calc(100vw - 40px)}
+h1{margin:0;padding:9px 16px 11px;background:var(--men);color:var(--trang);border-radius:5px;box-shadow:inset 0 0 0 2px var(--men),inset 0 0 0 3.5px var(--trang),var(--bong);font-size:21px;font-weight:800;line-height:1.1}
+button{font:inherit;color:inherit;border:0;background:none;padding:11px 16px;cursor:pointer}button:hover{background:#e6ebf4}button:focus-visible,input:focus-visible,#nho:focus-visible{outline:3px solid #f2b632;outline-offset:-3px}
+#nutbd{padding:9px 14px 10px;background:var(--trang);border-radius:5px;box-shadow:var(--bong)}#nutbd:hover{background:#e6ebf4}
+#duoi{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:flex;gap:10px;transition:opacity .3s;white-space:nowrap}#gio,#nutdao{display:flex;background:var(--trang);border-radius:6px;overflow:hidden;box-shadow:var(--bong)}#nutdao{font-weight:700;color:var(--men)}#nutdao:hover{background:#e6ebf4}#gio button[aria-pressed=true],#nutdao[aria-pressed=true]{background:var(--men);color:var(--trang)}.khoa #duoi,.khoa #nutbd{opacity:.45}
+#nho{position:fixed;right:20px;bottom:20px;z-index:6;width:190px;height:190px;padding:0;border:3px solid var(--trang);border-radius:8px;box-shadow:var(--bong);cursor:pointer;background:#e9e6dd}
+#goiy,#mo{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:6;margin:0;padding:9px 16px;width:max-content;max-width:calc(100vw - 24px);background:rgba(20,26,38,.78);color:#fff;border-radius:6px;text-align:center;pointer-events:none;transition:opacity .4s;opacity:0}.dangdi #goiy:not(.an){opacity:1}#mo{bottom:130px}#mo.hien{opacity:1}
+#tai{position:fixed;inset:0;z-index:7;display:grid;place-content:center;text-align:center;background:#c9d3d6;transition:opacity .5s;font-size:17px;pointer-events:none}#tai.xong{opacity:0}#tai button{pointer-events:auto;justify-self:center;margin-top:16px;background:var(--men);color:var(--trang);border-radius:6px;font-weight:700}#tai.xong button{display:none}
+#can{display:none;position:fixed;left:22px;bottom:96px;z-index:6;width:124px;height:124px;border-radius:50%;background:rgba(253,253,248,.28);box-shadow:inset 0 0 0 2px rgba(253,253,248,.75);touch-action:none}#can i{position:absolute;inset:34px;border-radius:50%;background:var(--trang);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media(pointer:coarse){.dao #can{display:block}.dao #goiy{bottom:236px}}
+#bando{position:fixed;inset:0;z-index:8;display:grid;grid-template-columns:300px minmax(0,1fr);background:#e9e6dd}#bando[hidden]{display:none}
+#cot{display:flex;flex-direction:column;min-height:0;background:var(--trang);padding:18px 0 0;box-shadow:2px 0 12px rgba(0,0,0,.12)}#cot h2{margin:0 18px 10px;font-size:20px;font-weight:800;line-height:1.2}
+#tim{margin:0 18px 10px;padding:10px 12px;font:inherit;color:inherit;border:1.5px solid #b9c0cc;border-radius:5px;background:#fff}
+#ds{margin:0;padding:0 10px 16px;list-style:none;overflow:auto;flex:1}#ds li{padding:0}#ds li:not(:has(button)){padding:8px}#ds button{display:block;width:100%;text-align:left;padding:8px;border-radius:4px}#ds .dac{font-weight:700;color:var(--men)}
+#khungbd{position:relative;min-width:0;padding:16px}#to{width:100%;height:100%;display:block}#chi{position:absolute;left:24px;bottom:22px;margin:0;padding:6px 12px;background:var(--men);color:var(--trang);border-radius:5px;font-weight:700;pointer-events:none}#dongbd{position:absolute;right:20px;top:20px;background:var(--trang);border-radius:5px;box-shadow:var(--bong)}
+#nguon{margin:0;padding:10px 18px 12px;font-size:12.5px;color:#566070;border-top:1px solid #dfe3ea}#nguon a{color:var(--men)}
+@media(max-width:700px){h1{font-size:18px}#dau{left:12px;top:12px}#nho{right:12px;bottom:78px;width:124px;height:124px}#duoi{bottom:12px;gap:6px}#duoi button{padding:11px 10px;font-size:14px}#bando{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr)}#khungbd{grid-row:1;padding:8px}#cot{grid-row:2}#dongbd{right:12px;top:12px}#chi{left:12px;bottom:10px}#goiy{bottom:236px}}
+@media(max-width:700px) and (pointer:fine){#goiy{bottom:216px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="canh"></div>
+<div id="lop" tabindex="0" role="application" aria-label="Phố cổ Hà Nội 3D. Kéo để xoay, bấm nút Đi dạo để đi bộ."></div>
+<div id="dau"><h1 id="ten" aria-live="polite">Phố cổ Hà Nội</h1><button type="button" id="nutbd" aria-expanded="false" aria-controls="bando">Bản đồ</button></div>
+<p id="goiy"></p>
+<p id="mo" role="status"></p>
+<div id="can" aria-hidden="true"><i></i></div>
+<div id="duoi"><button type="button" id="nutdao" aria-pressed="false">Đi dạo</button><div id="gio" role="group" aria-label="Thời điểm"><button type="button" aria-pressed="true">Buổi sáng</button><button type="button" aria-pressed="false">Chiều muộn</button><button type="button" aria-pressed="false">Tối</button></div></div>
+<canvas id="nho" title="Mở bản đồ"></canvas>
+<div id="bando" role="dialog" aria-label="Bản đồ phố cổ" hidden>
+<div id="cot"><h2>Bạn muốn tới phố nào?</h2><input id="tim" type="search" placeholder="Tên phố, ví dụ Hàng Mã" aria-label="Tìm phố" autocomplete="off"><ul id="ds"></ul><p id="nguon">Đường phố và nền nhà theo <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tên cửa hàng trong cảnh là tên đặt ra.</p></div>
+<div id="khungbd"><canvas id="to" aria-label="Bản đồ các phố, bấm vào một phố để tới đó"></canvas><p id="chi">Bấm vào một phố để tới đó</p><button type="button" id="dongbd">Đóng bản đồ</button></div>
+</div>
+<div id="tai" role="status">Đang mở phố…</div>
+<script src="ma/chat-lieu.js"></script>
+<script src="ma/do-that.js"></script>
+<script src="khu/o/ds.js"></script>
+<script src="ma/noi-den.js"></script>
+<script src="ma/goi.js"></script>
+<script src="ma/khung.js"></script>
+</body>
+</html>

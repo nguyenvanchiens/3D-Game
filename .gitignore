@@ -1,0 +1,6 @@
+anh-thu/
+.claude/settings.local.json
+.playwright-mcp/
+__pycache__/
+node_modules/
+*.pkl

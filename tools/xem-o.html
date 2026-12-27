@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- Trang của người làm: xem riêng một ô hoặc một khu vẽ tay (?o=0_0, ?pho=Hàng Mã, ?khu=ho-guom). Trang chính là index.html ở thư mục ngoài. Trang này lấy three.js từ mạng. -->
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phố cổ Hà Nội 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--men:#17449b;--trang:#fdfdf8}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#c9d3d6;font:500 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#1c2433}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;transition:opacity .22s}
+#dau{position:fixed;left:20px;top:20px;display:flex;align-items:flex-start;gap:8px;z-index:1;transition:opacity .3s}h1{margin:0;padding:9px 16px 11px;background:var(--men);color:var(--trang);border-radius:5px;box-shadow:inset 0 0 0 2px var(--men),inset 0 0 0 3.5px var(--trang),0 2px 10px rgba(0,0,0,.25);font-size:21px;font-weight:800;line-height:1.1}
+#doikhu{padding:9px 14px 10px;background:var(--trang);border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.25)}#doikhu[aria-expanded=true]{background:#e6ebf4}
+#dskhu{position:fixed;left:20px;top:74px;z-index:1;margin:0;padding:0;list-style:none;display:grid;gap:7px;justify-items:start}#dskhu[hidden]{display:none}
+#dskhu a{display:block;padding:8px 15px 10px;background:var(--men);color:var(--trang);border-radius:5px;box-shadow:inset 0 0 0 2px var(--men),inset 0 0 0 3px var(--trang),0 2px 10px rgba(0,0,0,.25);font-size:17px;font-weight:700;line-height:1.15;text-decoration:none}#dskhu a:hover{background:#0f3479}#dskhu a[aria-current]{background:var(--trang);color:var(--men);box-shadow:inset 0 0 0 2px var(--trang),inset 0 0 0 3px var(--men),0 2px 10px rgba(0,0,0,.25)}#dskhu a:focus-visible,#doikhu:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px;pointer-events:none}
+nav div{display:flex;background:var(--trang);border-radius:6px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.25);pointer-events:auto}
+button{font:inherit;color:inherit;border:0;background:none;padding:11px 16px;cursor:pointer}button:hover{background:#e6ebf4}button[aria-pressed=true]{background:var(--men);color:var(--trang)}button:focus-visible{outline:3px solid #f2b632;outline-offset:-3px}
+#goiy{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);margin:0;padding:9px 16px;width:max-content;max-width:calc(100vw - 24px);background:rgba(20,26,38,.78);color:#fff;border-radius:6px;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none}.dao #goiy:not(.an){opacity:1;visibility:visible}
+#can{display:none;position:fixed;left:22px;bottom:132px;width:124px;height:124px;border-radius:50%;background:rgba(253,253,248,.28);box-shadow:inset 0 0 0 2px rgba(253,253,248,.75);touch-action:none}#can i{position:absolute;inset:34px;border-radius:50%;background:var(--trang);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+nav{transition:opacity .3s}.khoa nav,.khoa #doikhu{opacity:.45}@media(pointer:coarse){.dao #can{display:block}.dao #goc{display:none}#goiy{bottom:276px}}
+#tai{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#c9d3d6;transition:opacity .8s;font-size:17px}#tai.xong{opacity:0;pointer-events:none}
+@media(max-width:640px){#dau{left:12px;top:12px}#dskhu{left:12px;top:62px}h1{font-size:18px}button{padding:11px 11px;font-size:14px}nav{bottom:12px;gap:8px}}@media(max-width:640px) and (pointer:fine){#goiy{bottom:200px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Cảnh 3D Ô Quan Chưởng. Kéo để xoay, cuộn để phóng to."></canvas>
+<div id="dau"><h1>Ô Quan Chưởng</h1><button type="button" id="doikhu" aria-expanded="false" aria-controls="dskhu">Đổi khu</button></div>
+<ul id="dskhu" hidden></ul>
+<p id="goiy">Phím W A S D hoặc mũi tên để đi, rê chuột để nhìn quanh. Giữ Shift để đi nhanh, bấm Esc để hiện lại chuột.</p>
+<div id="can" aria-hidden="true"><i></i></div>
+<nav><div><button type="button" id="nutdao" aria-pressed="false">Đi dạo</button></div><div id="goc" role="group" aria-label="Góc nhìn"></div><div id="gio" role="group" aria-label="Thời điểm"></div></nav>
+<div id="tai" role="status">Đang xếp gạch…</div>
+<script src="ma/chat-lieu.js"></script>
+<script src="ma/do-that.js"></script>
+<script src="ma/hang-quan.js"></script>
+<script>
+// các khu đã vẽ; địa chỉ ?khu=... chọn khu, mỗi khu có hai tệp: dữ liệu nhà đất, cảnh riêng
+window.DSKHU = { 'o-quan-chuong': 'Ô Quan Chưởng', 'nha-tho': 'Nhà thờ Lớn', 'ho-guom': 'Hồ Gươm', 'dong-xuan': 'Chợ Đồng Xuân', 'ta-hien': 'Tạ Hiện' };
+{ const k = new URLSearchParams(location.search).get('khu'), id = window.IDKHU = DSKHU[k] ? k : 'o-quan-chuong'; document.title = DSKHU[id] + ', phố cổ Hà Nội 3D'; document.querySelector('h1').textContent = DSKHU[id]; document.getElementById('c').setAttribute('aria-label', 'Cảnh 3D ' + DSKHU[id] + '. Kéo để xoay, cuộn để phóng to.');
+  const ds = document.getElementById('dskhu'), nut = document.getElementById('doikhu'), mo = v => { ds.hidden = !v; nut.setAttribute('aria-expanded', v); };
+  for (const q in DSKHU) { const li = document.createElement('li'), a = document.createElement('a'); a.href = location.pathname + '?khu=' + q; a.textContent = DSKHU[q]; if (q === id) { a.setAttribute('aria-current', 'page'); a.onclick = e => { e.preventDefault(); mo(false); }; } li.append(a); ds.append(li); }
+  nut.onclick = () => mo(ds.hidden); addEventListener('pointerdown', e => { if (!ds.hidden && !ds.contains(e.target) && e.target !== nut) mo(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !ds.hidden) { mo(false); nut.focus(); } });
+  const u = new URLSearchParams(location.search), nap = L => { for (const f of L) document.write('<script src="' + f + '"><\/script>'); };
+  if (u.get('pho') || u.get('o')) { window.OCHUNG = 1; nap(['khu/o/ds.js']); } else nap(['khu/' + id + '-dat.js', 'khu/' + id + '.js', 'ma/pho-chung.js', 'ma/canh.js']); }
+</script>
+<script>
+if (window.OCHUNG) { const u = new URLSearchParams(location.search), P = DSO.p['Phố ' + u.get('pho')] || DSO.p[u.get('pho')], o = u.get('o') || (P ? Math.floor(P[0] / DSO.co) + '_' + Math.floor(P[1] / DSO.co) : '1_-1');
+  for (const f of ['khu/o/' + o, ...['tay-bac', 'tay-nam', 'giua', 'dong-bac', 'dong-nam', 'ven-ho'].map(n => 'khu/nghe/' + n), ...['thap-nuoc', 'vom-phung-hung', 'den-bach-ma', 'nha-87-ma-may', 'hoi-quan-22', 'dinh-kim-ngan', 'nha-48-hang-ngang', 'ga-long-bien', 'cho-hang-da', 'rap-chuong-vang', 'o-quan-chuong', 'dong-xuan', 'nha-tho', 'ho-guom'].map(n => 'khu/moc/' + n), 'ma/khu-chung', 'ma/pho-chung', 'ma/canh']) document.write('<script src="' + f + '.js"><\/script>'); }
+</script>
+</body>
+</html>

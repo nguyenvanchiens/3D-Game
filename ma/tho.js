@@ -1,0 +1,15 @@
+// Luồng ngầm: xây nhà cửa của một ô phố (hoặc giải ảnh vật liệu) mà không chiếm chỗ của khung đang đi. Nhận mã nguồn và dữ liệu qua tin nhắn.
+self.window = self; const mk = t => URL.createObjectURL(new Blob([t], { type: 'text/javascript' })), gia = () => ({ style: {}, classList: { add() {}, remove() {} }, set textContent(v) { postMessage({ chu: v }); }, get textContent() { return ''; } });
+self.document = { getElementById: gia, querySelector: gia, createElement: () => new OffscreenCanvas(1, 1), fonts: self.fonts }; self.matchMedia = () => ({ matches: false });
+const phong = L => Promise.all(L.map(async ([src, weight, unicodeRange]) => { try { const f = new FontFace('Be Vietnam Pro', src, { weight, unicodeRange }); await f.load(); self.fonts.add(f); } catch (e) { /* thiếu phông thì dùng chữ thường */ } }));
+// luồng này sống suốt: ô sau dựng bằng chính mã đã chạy nóng ở ô trước nên nhanh hơn hẳn; mỗi lần chỉ xoá dữ liệu của ô cũ
+let san = null; const xoa = () => { for (const k of ['NGHE', 'MOC', 'KHU', 'MUC', 'THUA', 'KHUDAT', 'TN', 'DIACHI']) delete self[k]; };
+onmessage = async e => { const m = e.data; try {
+  xoa(); Object.assign(self, m.bien);
+  if (m.anh) { const pix = async (src, S) => { const b = await createImageBitmap(await (await fetch(src)).blob()), c = new OffscreenCanvas(S, S), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; }, xep = async (L, S) => { let t = 0; for (let q = S; q; q >>= 1) t += q * q * 4; const d = new Uint8Array(t * L.length); for (let i = 0; i < L.length; i++) d.set(typeof L[i] === 'string' ? await pix(L[i], S) : L[i], i * S * S * 4);
+      // các cỡ thu nhỏ tính sẵn ở đây, nối tiếp sau cỡ gốc, để card không phải tính một lèo làm khựng khung đang đi
+      let o = 0; for (let q = S; q > 1; q >>= 1) { const h = q >> 1, r = q * 4; let w = o + q * q * 4 * L.length; for (let i = 0; i < L.length; i++, o += q * r) for (let y = 0; y < h; y++) { let p = o + 2 * y * r; for (let x = 0; x < h; x++, p += 4) for (let c = 0; c < 4; c++, p++, w++) d[w] = d[p] + d[p + 4] + d[p + r] + d[p + r + 4] + 2 >> 2; } } return d; };
+    await phong(m.phong); (0, eval)(m.ma[0]); const h = HQ.lop().map(c => c.getContext('2d').getImageData(0, 0, 512, 512).data), kq = [await xep(CL.d, 1024), await xep(CL.n, m.anh), await xep(CL.mo, 512), await xep([...h, ...DO.L], 512), new Uint8Array((await pix(CL.la, 1024)).buffer)]; postMessage({ anh: kq }, kq.map(a => a.buffer)); return; }
+  san ||= (async () => { const t3 = mk(m.thu[0]), [THREE, u] = await Promise.all([import(t3), import(mk(m.thu[1].replace(/from 'three'/, `from '${t3}'`))), phong(m.phong)]); return { THREE, mergeVertices: u.mergeVertices, OrbitControls: null }; })();
+  self.THO = { ...await san, gui: (d, t) => { self.KHU = self.KHUDAT = null; postMessage({ nha: d }, t); } }; for (const t of m.ma) (0, eval)(t);
+} catch (x) { console.error(x); postMessage({ chu: 'Không dựng được phố: ' + x.message }); } };

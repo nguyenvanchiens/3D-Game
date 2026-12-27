@@ -1,0 +1,78 @@
+:root{color-scheme:light;--men:#17439b;--men2:#0f3179;--trang:#fdfdf8;--son:#96231a;--vang:#f3c64b;--muc:#1a2233;--mo:#5a6475;
+  --chu:"Be Vietnam Pro",system-ui,sans-serif;--bien:"Phudu","Be Vietnam Pro",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9c3a4;color:var(--muc);font:16px/1.5 var(--chu)}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#view:active{cursor:grabbing}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Biển tên phố tráng men */
+.plate{margin:0;background:var(--men);color:var(--trang);font:700 44px/1 var(--bien);text-transform:uppercase;text-align:center;
+  padding:14px 26px 16px;border-radius:7px;box-shadow:inset 0 0 0 4px var(--men),inset 0 0 0 6px var(--trang),0 5px 18px #0a183a55}
+.plate span{display:block;font-size:.42em;font-weight:500;margin-bottom:4px}
+
+#side{position:fixed;left:20px;top:20px;width:330px;max-height:calc(100% - 124px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#side>*{pointer-events:auto}
+#find{position:relative;z-index:2}
+#q{width:100%;height:46px;border:0;border-radius:7px;padding:0 14px;background:var(--trang);box-shadow:0 3px 12px #0a183a33}
+#q::placeholder{color:var(--mo)}
+#list{position:absolute;top:52px;left:0;right:0;max-height:min(420px,52vh);overflow-y:auto;background:var(--trang);border-radius:7px;box-shadow:0 10px 30px #0a183a55;padding:6px}
+#list h3{margin:10px 10px 4px;font:600 14px/1.3 var(--chu);color:var(--mo)}
+#list button{display:block;width:100%;min-height:44px;text-align:left;border:0;background:none;border-radius:5px;padding:7px 10px;cursor:pointer}
+#list button:hover,#list button.on{background:#dfe7f7}
+#list small{display:block;color:var(--mo);font-size:13.5px;line-height:1.35}
+#list p{margin:10px}
+
+#card{background:var(--trang);border-radius:7px;box-shadow:0 5px 18px #0a183a40;overflow:hidden auto;position:relative}
+#card:empty{display:none}
+#card header{background:var(--men);color:var(--trang);padding:13px 52px 13px 18px}
+#card.dt header{background:var(--son)}
+#card h2{margin:0;font:700 25px/1.12 var(--bien)}
+#card .in{padding:14px 18px 16px;font-size:15.5px}
+#card p{margin:0 0 10px}#card p:last-child{margin:0}
+#card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px}
+#card dt{color:var(--mo)}#card dd{margin:0}
+#card .x{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--trang);font-size:26px;line-height:1;cursor:pointer}
+
+#bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(860px,calc(100% - 40px));display:flex;gap:8px;align-items:stretch}
+#bar button{border:0;border-radius:7px;min-height:52px;padding:0 18px;background:var(--trang);font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px #0a183a33}
+#bar button:hover{background:#e6ecf9}
+#bar #tour{background:var(--vang)}#bar #tour:hover{background:#ffd866}
+#names[aria-pressed=true]{color:var(--men)}#names[aria-pressed=false]{color:var(--mo);text-decoration:line-through}
+#time{flex:1;display:flex;align-items:center;gap:14px;background:var(--trang);border-radius:7px;padding:0 18px;box-shadow:0 3px 12px #0a183a33}
+#clock{font:700 23px/1 var(--bien);font-variant-numeric:tabular-nums;width:62px;color:var(--men)}
+#hour{flex:1;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+#hour::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--sky)}
+#hour::-moz-range-track{height:14px;border-radius:7px;background:var(--sky)}
+#hour::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-6px;border-radius:50%;background:var(--trang);border:5px solid var(--men);box-shadow:0 2px 6px #0006}
+#hour::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--trang);border:5px solid var(--men)}
+#hour{--sky:linear-gradient(90deg,#3a4372 0,#e79a83 6%,#a9cfe6 14%,#5da9de 37%,#8cc0df 55%,#f2b765 64%,#d9694a 69%,#4b3f77 74%,#131b40 82%,#0a1030)}
+#credit{position:fixed;right:12px;bottom:0;margin:0;font-size:13px;line-height:20px;color:var(--trang);text-shadow:0 0 4px #000a,0 0 2px #000a}
+#credit a{color:inherit}
+
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels button{position:absolute;left:0;top:0;border:0;margin:0;cursor:pointer;pointer-events:auto;white-space:nowrap;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  background:var(--men);color:var(--trang);font:700 14px/1 var(--bien);text-transform:uppercase;padding:5px 9px 6px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--men),inset 0 0 0 2.5px #fdfdf8d9,0 2px 6px #0a183a66}
+#labels button.v{opacity:1;visibility:visible}
+#labels button.o{font-weight:500;font-size:13px;background:#4a6296;box-shadow:0 1px 4px #0a183a44;padding:4px 7px 5px}
+#labels button.dt{background:var(--son);text-transform:none;font-size:16px;padding:7px 11px 8px;box-shadow:0 0 0 1.5px var(--vang),0 3px 9px #0007}
+#labels button.den{background:var(--son);text-transform:none;font-size:13px;font-weight:500;box-shadow:0 1px 4px #0005}
+#labels button.sel{background:var(--vang);color:var(--muc);box-shadow:0 2px 10px #0006}
+
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#d9c3a4;transition:opacity .8s;z-index:9}
+#load.off{opacity:0;pointer-events:none}
+#load .plate{font-size:clamp(52px,11vw,96px);padding:.35em .6em .4em}
+#load p{margin:0;font-weight:500;max-width:34em;text-align:center;padding:0 20px}
+
+@media(max-width:760px){
+  #side{left:10px;right:10px;top:10px;width:auto;max-height:none;display:grid;grid-template-columns:auto 1fr;align-items:center}
+  #side .plate{font-size:22px;padding:8px 13px 9px;box-shadow:inset 0 0 0 2px var(--men),inset 0 0 0 3px var(--trang),0 3px 10px #0a183a55}
+  #card{position:fixed;left:10px;right:10px;bottom:132px;max-height:34vh}
+  #card h2{font-size:21px}#card .in{padding:11px 16px 13px;font-size:15px}#card header{padding:11px 50px 11px 16px}
+  #bar{width:calc(100% - 20px);bottom:22px;flex-wrap:wrap}
+  #bar button{flex:1;min-height:44px;padding:0 8px;font-size:15px}#time{order:-1;flex:1 0 100%;height:48px}
+  #labels button{font-size:13px;padding:4px 7px 5px}#labels button.dt{font-size:14px;padding:6px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
