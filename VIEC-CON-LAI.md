@@ -19,19 +19,27 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
-## Đoạn 1: Ô Quan Chưởng → Hàng Chiếu → chợ Đồng Xuân
+## Đoạn 1: Ô Quan Chưởng → Hàng Chiếu → chợ Đồng Xuân — ĐẠT (27/12/2026)
 
-Đã đạt: ranh giới đổi 0,2–4,3 %, một chỗ 7,2 % (trước đây vào khu vẽ tay đổi 46–69 %). Đi thường hết đoạn không phải chờ. Ba buổi xem được.
+Đo trên Intel UHD 730, i5-14400, RAM 32 GB, cửa sổ 2048×1160 hệ số 1,25. **Chưa thử trên máy yếu thật.**
 
-- [ ] **Giữ Shift chạy nhanh vẫn phải đứng chờ.** Lần đo gần nhất chờ 9,3 s ở (52, -346) và 40,8 s ở (-32, -332), khi máy có thể đang bận; các lần trước 6–13 s.
-  - Mỗi ô mất 4–7 s ở luồng phụ, rồi 5–8 s đưa lên card và 4–6 s tính bóng trời (`bakeSky` trong `ma/canh.js`).
-  - Hướng làm: giảm hình phải đưa lên card (ô có chợ Đồng Xuân 4,7 triệu đỉnh, các ô khác 4–6 triệu); rút ngắn `bakeSky`; đoán hướng đi để chuẩn bị sớm hơn; giữ sẵn nhiều hơn một ô kế nếu đủ bộ nhớ.
-  - Xong khi: chạy nhanh cả hai chiều, `tour3` không in dòng "phải chờ".
-- [ ] **Khựng nhẹ khi máy chuẩn bị ô kế.** Đi thường có lúc khựng 0,2–0,44 s; chạy nhanh có lúc tới gần 1 s. Hướng làm: chia nhỏ thêm các bước đưa lên card và biên dịch chương trình vẽ.
-- [ ] **Mở trang lần đầu lâu:** thường 17–22 s, có lần 36 s (bản ổn định 11–12 s); các lần sau khoảng 6 s. Phần lớn là biên dịch chương trình vẽ.
-- [ ] Cây trên Hàng Chiếu vẫn đổi nhẹ ở chỗ 7,2 %.
-- [ ] Kiểm tra lại cả đoạn: đi thường và chạy nhanh, hai chiều, mọi ranh giới, ba buổi, 0 lỗi trong bảng điều khiển.
-- [ ] Đạt đủ tiêu chuẩn, ghi kết quả đo.
+| Phép đo | Trước | Sau |
+|---|---|---|
+| `tour3` chạy nhanh, đi / về | không chờ, khựng 104 ms | không chờ, khựng 60 / 66 ms, 82,7 / 82,6 s |
+| `tour3` đi thường, đi / về | | không chờ, khựng 132 / 86 ms |
+| Giả lập máy yếu (card chậm 6 lần, máy chậm 2 lần), chạy nhanh 171 m | phải chờ 3,5 s, ghìm bước 8,9 s | không chờ, ghìm 0,1 s |
+| Ranh giới, 20 chỗ, hai chiều | 0,5–6,3 % | 0,2–2,2 % |
+| Mở trang lần đầu | 7,3–8,1 s | 5,5 s |
+| Chi tiết lúc đi so với lúc đứng (`net`), Hàng Chiếu / Đồng Xuân | 78 / 68 % | 76 / 68 %; xem ảnh thấy nét, chữ biển rõ |
+| Dung lượng 4 ô mẫu | 1068 MB | 1059 MB |
+
+0 lỗi trong bảng điều khiển; đã xem ảnh ba buổi ở Ô Quan Chưởng, Hàng Chiếu, chợ Đồng Xuân.
+
+- [x] Chạy nhanh không còn phải đứng chờ: chia việc nạp ô theo giờ card, giữ sẵn hai ô kế (máy từ 8 GB).
+- [x] Khựng khi chuẩn bị ô kế. Đổi lại, 5 % khung chậm nhất lúc đang nạp là 22–26 ms (trước khoảng 20 ms).
+- [x] Mở trang lần đầu.
+- [x] Cây Hàng Chiếu: chỗ đổi nhiều nhất nay 2,2 %.
+- [x] Kiểm tra lại cả đoạn, đạt đủ tiêu chuẩn.
 
 ## Đoạn 2: Tạ Hiện, Hàng Buồm, Lương Ngọc Quyến
 
