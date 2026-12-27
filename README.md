@@ -14,7 +14,7 @@ Tải kho về, mở `index.html` bằng Chrome hoặc Edge. Không cần cài g
 
 | Bản | Lấy ở đâu | Tình trạng |
 |---|---|---|
-| Đang làm | nhánh `main` | Đi tới đâu phố không còn đổi theo ở đoạn 1. Chạy nhanh vẫn phải chờ. |
+| Đang làm | nhánh `main` | Đoạn 1 đến 4 (Ô Quan Chưởng, Tạ Hiện, Nhà thờ Lớn, Hồ Gươm) đã đạt: đi và chạy không phải chờ, phố không đổi hình. Các phố còn lại đang kiểm tra. Chưa thử trên máy yếu thật. |
 | Ổn định | thẻ `ban-on-dinh` | Bản ngày 27/12/2026, còn hiện tượng phố đổi khi vào 5 khu vẽ tay. |
 
 Lấy bản ổn định: `git checkout ban-on-dinh`. Quay về bản đang làm: `git checkout main`.
