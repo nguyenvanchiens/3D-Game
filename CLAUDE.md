@@ -12,9 +12,9 @@ Trả lời và ghi chú bằng tiếng Việt. Việc cần làm nằm ở `VIE
 6. Đi tới đâu cũng không được thấy nhà, biển, cây đổi hình, hiện muộn, hay phải đứng chờ.
 7. Mở trang là ngắm cảnh; chỉ đi bộ khi bấm "Đi dạo".
 8. Biển hiệu không bị ban công, mái che, gờ tường che mất chữ.
-9. Làm từng đoạn: xong hẳn một đoạn, kiểm tra kỹ rồi mới mời nghiệm thu, sau đó mới sang đoạn khác. Không thêm thứ mới khi đang sửa lỗi.
+9. Làm từng đoạn: xong hẳn một đoạn, tự kiểm tra theo "Tiêu chuẩn đạt" trong `VIEC-CON-LAI.md`, rồi sang đoạn sau. Chủ dự án không thử giữa chừng, nên không dừng lại chờ duyệt và không coi việc gì là đạt khi chưa tự đo, tự xem ảnh. Không thêm thứ mới khi đang sửa lỗi.
 
-Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, card Intel UHD 620 / NVIDIA MX130, RAM 12 GB. Máy phát triển khoẻ hơn thì số đo sẽ đẹp hơn; **trước khi giao vẫn phải thử lại trên máy yếu**.
+Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, card Intel UHD 620 / NVIDIA MX130, RAM 12 GB. Máy phát triển khoẻ hơn thì số đo sẽ đẹp hơn, đừng lấy đó làm bằng chứng máy yếu cũng chạy được. Không có máy yếu để thử thì: chạy bằng card tích hợp nếu máy có, theo dõi số đỉnh và dung lượng đưa lên card của từng ô (không được tăng so với bản đang làm), và ghi rõ trong báo cáo là chưa thử trên máy yếu.
 
 ## Cấu trúc
 
