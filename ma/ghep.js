@@ -35,8 +35,8 @@ const ghep = (T, L) => { // T: kiện của ô phố; L: [[chỗ đặt, kiện 
     for (const e of K.nen) T.nen.push([e[0], e[1], e[2], e[3], typeof e[4] === 'object' ? { ...e[4], o: chep(e[4].o) } : e[4], so, [c, s, x, z]]); for (const e of K.nenp) { const p = e.p.map(r => r.map(di)); T.nenp.push({ ...e, p, b: kh(p[0]), k: so }); }
     for (const e of K.den) T.den.push([...di([e[0], e[2]]).flatMap((v, i) => i ? [v] : [v, e[1]]), ...e.slice(3)]); });
   const M = [[W, H]]; while (M[M.length - 1][0] > 1 || M[M.length - 1][1] > 1) { const [w, h] = M[M.length - 1]; M.push([max(1, w >> 1), max(1, h >> 1)]); } T.chu = { W, H, d, L: M }; return T; };
-// bỏ những bản không bao giờ được vẽ: người đi trong ô chỉ tới cách tâm chừng 78 m, vật ở ngoài tầm đó thì không cần bản nét, đồ nhỏ quá xa thì bỏ hẳn. Bớt hẳn dung lượng phải đưa lên card
-const BO = 78, xaO = (x, z) => Math.hypot(max(0, Math.abs(x) - BO), max(0, Math.abs(z) - BO));
+// bỏ những bản không bao giờ được vẽ: người đi trong ô chỉ tới cách tâm 74 m, vật ở ngoài tầm đó thì không cần bản nét, đồ nhỏ quá xa thì bỏ hẳn. Bớt hẳn dung lượng phải đưa lên card
+const BO = 75, xaO = (x, z) => Math.hypot(max(0, Math.abs(x) - BO), max(0, Math.abs(z) - BO));
 const bot = T => {
   T.v = T.v.filter(e => { if (e.k !== 0) return true; const r = T.g[e.g[0]].s; let n = 0; const m = e.ms, N = m.length / 16; for (let i = 0; i < N; i++) { const o = i * 16; if (r && xaO(m[o + 12], m[o + 14]) - (Math.hypot(r[0], r[1], r[2]) + r[3]) * Math.hypot(m[o], m[o + 1], m[o + 2]) * 1.8 > e.X) continue; if (n !== i) { m.copyWithin(n * 16, o, o + 16); if (e.cs) e.cs.copyWithin(n * 3, i * 3, i * 3 + 3); } n++; } if (n < N) { e.ms = m.slice(0, n * 16); if (e.cs) e.cs = e.cs.slice(0, n * 3); } return n > 0; });
   for (const L of T.lo) { L.ds = L.ds.filter(p => !(p.l && xaO(p.c[0], p.c[2]) - p.c[3] > p.X)); let thua = 0; for (const p of L.ds) if (p.l) { const e = xaO(p.c[0], p.c[2]) - p.c[3], k = e > p.D ? p.l.length > 2 && e > 22 ? 2 : 1 : 0; for (let i = 0; i < k; i++) if (p.l[i][0] !== p.l[k][0]) { thua += p.l[i][1]; p.l[i] = p.l[k]; } }
