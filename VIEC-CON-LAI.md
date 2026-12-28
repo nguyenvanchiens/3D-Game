@@ -19,6 +19,31 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
+## Người đi bộ, khu Ô Quan Chưởng và phố Hàng Chiếu — CHỜ CHỦ DỰ ÁN XEM (28/12/2026)
+
+Chủ dự án muốn phố có người đi lại và có các hoạt động, máy tự gieo ngẫu nhiên, làm từng loại một và từng khu một. Loại đầu tiên là người đi bộ, khu đầu tiên là cổng Ô Quan Chưởng và phố Hàng Chiếu. Chưa duyệt thì chưa gộp `main`, chưa mở sang khu khác.
+
+- [x] Mười kiểu người: nam, nữ, người đội nón lá mặc đồ bộ hoa, ông bà cụ, học sinh, khách nước ngoài đeo ba lô. Màu da, quần áo, dáng đi, tốc độ gieo ngẫu nhiên mỗi lần mở trang.
+- [x] Nhiều nhất 56 người quanh chỗ đứng. Có người đi một mình, đi đôi, dừng xem hàng, rẽ ở ngã tư, đi xuyên cổng, né nhau và né người xem.
+- [x] Có bóng nắng, chịu ánh đèn ban tối. Xem ảnh cả ba buổi.
+- [x] Người gặp lỗi thì ẩn đi, phố vẫn đi được.
+
+| Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
+|---|---|
+| Theo dõi 35–40 giây, hai chỗ | không ai hiện hay biến trước mắt, không ai nhảy chỗ |
+| Bàn chân trụ | trượt chừng 1–4 cm mỗi bước |
+| Đoạn 1, chạy nhanh, đi / về | 49 / 51 hình mỗi giây; bản chưa có người đo xen kẽ chiều đi được 49 |
+| Đoạn ngắn Hàng Chiếu, lúc máy ít việc hơn | 52–54 hình mỗi giây, bản chưa có người 55; khựng lớn nhất 72–85 ms |
+| 8 ranh giới ô (tắt người để so ảnh) | cao nhất 2,5 % |
+| `hong.mjs`, `ro.mjs` | đủ ca đạt; bộ nhớ không tăng dần |
+| Mở trang | lâu hơn chừng 0,5–1 giây |
+
+Hôm đo máy đang chạy việc của dự án khác, nên cả hai bản đều có cú khựng 1–4 giây lúc trang không làm gì, và số hình mỗi giây thấp hơn mốc 57–58 trước đó. Cần đo lại tiêu chuẩn "không khựng quá 0,2 s" lúc máy rảnh hẳn.
+
+Chỗ còn yếu: thỉnh thoảng hai người vẫn chạm vai hoặc lướt qua nhau; đứng thật gần thì mặt và bàn tay còn hơi giống ma-nơ-canh. Số người, tỉ lệ các kiểu người và cách ăn mặc là suy đoán, không có số liệu đếm. Chưa có xe chạy, hàng rong, người ngồi quán.
+
+Hình mẫu: [MakeHuman](https://github.com/makehumancommunity/makehuman), giấy phép CC0.
+
 ## Chợ Đồng Xuân và phố Đồng Xuân — XONG, đã gộp `main` (28/12/2026)
 
 - [x] Tượng đài "Hà Nội mùa đông 1946" về đúng góc sân phía Hàng Khoai, tựa vào khối nhà, quay ra phố, theo ảnh khánh thành sau tu bổ 18/12/2026. Trước đây đặt sai 5–10 m, sát mép đường. Làm lại nền ba tấm nâu bạc, bệ đá đen, luống cúc, bục biển công trình, bảng đồng, đèn chiếu ban tối.

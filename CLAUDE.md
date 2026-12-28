@@ -7,7 +7,7 @@ Trả lời và ghi chú bằng tiếng Việt. Việc cần làm nằm ở `VIE
 1. Vẽ đẹp, giống nơi thật: người Hà Nội nhìn là nhận ra ngay. Không gắn ảnh chụp, không làm kiểu ảnh vệ tinh hay Google Maps.
 2. Đường, ngã tư, tên phố đúng OpenStreetMap hiện nay. Không bịa đường, không dời chỗ.
 3. Phố sầm uất như hiện nay. Trước khi vẽ hoặc sửa một khu, tra ảnh và bài viết mới nhất, ghi nguồn; chỗ nào không có căn cứ thì nói rõ.
-4. Không có người, không có xe chạy. Rất ít xe máy đỗ, chỉ vài cụm có căn cứ. Không dùng tên cửa hàng hay nhãn hiệu có thật.
+4. Có người đi bộ, máy tự gieo ngẫu nhiên (chủ dự án yêu cầu ngày 28/12/2026). Làm từng loại hoạt động một, từng khu một. Chưa có xe chạy. Rất ít xe máy đỗ, chỉ vài cụm có căn cứ. Không dùng tên cửa hàng hay nhãn hiệu có thật.
 5. Hình phải nét cả khi đang đi, và đi phải mượt. **Không hạ độ nét để lấy tốc độ**; muốn nhanh thì cắt việc thừa.
 6. Đi tới đâu cũng không được thấy nhà, biển, cây đổi hình, hiện muộn, hay phải đứng chờ.
 7. Mở trang là ngắm cảnh; chỉ đi bộ khi bấm "Đi dạo".
@@ -30,7 +30,8 @@ Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, ca
 | `ma/khu-tay.js`, `ma/noi-den.js` | Vật liệu riêng và vị trí của 5 khu vẽ tay. |
 | `khu/*.js` | 5 khu vẽ tay: Ô Quan Chưởng, Nhà thờ Lớn, Tạ Hiện, chợ Đồng Xuân, Hồ Gươm. |
 | `khu/nghe/`, `khu/moc/` | Phố nghề; công trình riêng. |
-| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js` | Dữ liệu sinh tự động, đừng sửa tay. |
+| `ma/nguoi.js` | Người đi trên phố: dáng đi, tìm lối, né nhau, vẽ. |
+| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js`, `ma/nguoi-mau.js` | Dữ liệu sinh tự động, đừng sửa tay. |
 | `ma/goi.js` | Bản đóng gói sinh tự động, đừng sửa tay. |
 | `ban-cu/`, `ve-thu/` | Bản đồ đầu tiên và trang chuyển hướng cũ, chỉ để lưu. |
 
@@ -39,6 +40,8 @@ Trang có một khung con giữ ba cảnh (`SOCHO`): một ô đang đi, hai ô 
 Cây phải giống hệt nhau ở mọi ô, nếu không thì bước qua ranh giới là thấy đổi. Cây phố lọc một lần trong `cayThua` (`ma/khung.js`). Cây, bụi quanh Hồ Gươm lấy từ một danh sách `CAYHO` do `tools/dong-goi.py` tạo ra, và vẽ bằng một bộ hình `CAYTAN` (`ma/pho-chung.js`) cho cả khu vẽ tay lẫn bản gọn.
 
 Phố làm kỹ theo ảnh (hiện có Hàng Chiếu) khai thêm trong `khu/nghe/*.js`: `vach` là vạch sơn theo mét dọc tim đường, `day: 1` là bó cáp đen dày, `mat` là giữa mặt tiền những nhà bị dữ liệu bỏ sót cửa hàng, `ngoai` gọi `HQ.bayHe` để bày hàng ra hè. Hàng cây già ngả thành vòm và cây trồng dặm khai ở `VOMCAY` (`ma/khung.js`). Tất cả tính theo toạ độ chung nên hai ô kề nhau vẽ giống nhau.
+
+Người đi bộ là một đám dùng chung cho mọi cảnh, tính theo toạ độ chung, nên qua ranh giới ô không ai đổi chỗ. Người được vẽ thẳng lên màn hình ở mỗi khung (`hienDoi`, `show` trong `ma/canh.js`), cùng chỗ với cờ và dây điện; phố không phải vẽ lại. Khu nào có người thì khai ở `NGUOIO` (`ma/khung.js`): tâm x, z và bán kính. Người chỉ được gọi ra hoặc cất đi ở chỗ người xem không nhìn thấy. Vẽ người tốn chừng 1 ms mỗi khung trên card tích hợp; đừng để tăng, vì khâu hiện hình quá 9,5 ms là trang tụt xuống nhịp 30 hình mỗi giây.
 
 ## Sửa xong phải đóng gói lại
 
@@ -55,6 +58,10 @@ Trang chính đọc `ma/goi.js`. Chỉ `ma/khung.js`, `ma/khu-tay.js`, `ma/noi-d
     python tools/dong-goi.py
 
 Muốn lấy OpenStreetMap mới hơn: chạy câu hỏi trong `tools/overpass.txt` trên Overpass, lưu kết quả rồi `node tools/build-data.js <tệp json>`.
+
+## Sinh lại người mẫu (ít khi cần)
+
+Mười kiểu người sinh từ MakeHuman (https://github.com/makehumancommunity/makehuman, hình mẫu CC0). Tải bản đó về `<thư mục nháp>/makehuman` rồi chạy `python tools/nguoi.py <thư mục nháp>`, sau đó đóng gói lại.
 
 ## Kiểm tra
 
@@ -88,9 +95,15 @@ Cần Node 22 trở lên và Chrome. Chrome nằm chỗ khác thì đặt biến
     # bộ nhớ có tăng mãi khi đi qua nhiều ô không (số của iframe phải lên xuống quanh một mức)
     node kiem-tra/ro.mjs 16
 
+    # chụp người đi trên phố; ~1 chiều, ~2 tối; số giây chờ, số ảnh, lệnh chạy trong khung con (tuỳ chọn)
+    node kiem-tra/nguoi.mjs anh-thu "a~2@x=150&z=-363&yaw=-0.15@3@1"
+
+    # theo dõi đám người 40 giây: có ai hiện hay biến trước mắt, nhảy chỗ, xuyên nhau không (hien, bien, nhay phải rỗng)
+    node kiem-tra/nguoi.mjs anh-thu "a@x=100&z=-355&yaw=-0.17@1@1@$(sed 1d kiem-tra/nguoi-di.js | sed 's/GIAY/40/')"
+
     # tự đi hết đoạn 1; số 1 là chạy nhanh, số 0 là đi thường (khi đó cho 200 giây)
     node kiem-tra/tour3.mjs anh-thu di 110 1 "159,-364.6" "81,-351" "-3,-337.4" "-87,-322.8" "-114,-333" "-153.7,-417.3"
 
-`THANG=1` trước `tour3` thì đi thẳng qua các điểm đã cho, không theo tim đường (cho cầu, cổng, trong chợ). `tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` và `ranh-loat` cần lệnh ép bước sang ô kế; lệnh đó không có trong trang thật, `kiem-tra/khung-do.mjs` tự tạo bản trang tạm rồi xoá. Nếu `ranh` in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
+`THANG=1` trước `tour3` thì đi thẳng qua các điểm đã cho, không theo tim đường (cho cầu, cổng, trong chợ). `tour3` ghi mọi lần phải chờ, khựng trên 120 ms, nhảy chỗ, kẹt, và mốc dựng từng ô. Các bài khác ghi cách dùng ở dòng đầu tệp. `ranh` và `ranh-loat` cần lệnh ép bước sang ô kế; lệnh đó không có trong trang thật, `kiem-tra/khung-do.mjs` tự tạo bản trang tạm (không có người đi, để ảnh so được) rồi xoá. Nếu `ranh` in "KHÔNG HỢP LỆ" thì chưa bước sang ô kế, phải chọn lại chỗ đứng hoặc hướng nhìn.
 
 Kinh nghiệm: đo bằng số hình vẽ thật, không bằng nhịp trình duyệt. Chrome tự khựng hai cú 110–220 ms đúng 120 giây sau khi bật, kể cả ở trang trống; `tour3` có ghi chú các cú đó. Khựng lớn mà `tour3` báo trang "rảnh" thì đo lại lúc máy không chạy gì khác rồi hãy kết luận. Luôn xem ảnh chụp lúc đang đi, không chỉ lúc đứng yên. Đo cũ và mới xen kẽ, khi máy không làm việc khác.
