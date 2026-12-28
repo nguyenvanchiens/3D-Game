@@ -27,6 +27,7 @@ Chủ dự án muốn phố có người đi lại và có các hoạt động, 
 - [x] Nhiều nhất 56 người quanh chỗ đứng. Có người đi một mình, đi đôi, dừng xem hàng, rẽ ở ngã tư, đi xuyên cổng, né nhau và né người xem.
 - [x] Có bóng nắng, chịu ánh đèn ban tối. Xem ảnh cả ba buổi.
 - [x] Người gặp lỗi thì ẩn đi, phố vẫn đi được.
+- [x] Máy tắt "hiệu ứng chuyển động" của Windows thì trước đây người đứng im gần hết (2/49 người đi). Đã sửa, nay 38–44/49 người đi, số còn lại đang dừng xem hàng.
 
 | Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
 |---|---|
