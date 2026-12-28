@@ -19,7 +19,7 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
-## Chợ Đồng Xuân và phố Đồng Xuân — LÀM XONG, CHỜ XEM, chưa gộp `main` (28/12/2026)
+## Chợ Đồng Xuân và phố Đồng Xuân — XONG, đã gộp `main` (28/12/2026)
 
 - [x] Tượng đài "Hà Nội mùa đông 1946" về đúng góc sân phía Hàng Khoai, tựa vào khối nhà, quay ra phố, theo ảnh khánh thành sau tu bổ 18/12/2026. Trước đây đặt sai 5–10 m, sát mép đường. Làm lại nền ba tấm nâu bạc, bệ đá đen, luống cúc, bục biển công trình, bảng đồng, đèn chiếu ban tối.
 - [x] Hai khối nhà đầu hồi lùi về đúng hình nhà trên bản đồ mở, chừa sân ở góc phía Hàng Khoai. Tường ngả màu kem như ảnh.
@@ -49,7 +49,7 @@ Dung lượng giảm nhờ gộp đỉnh trùng của giày, quần áo treo và
 
 ## Phố Hàng Chiếu — XONG, đã gộp `main` (28/12/2026)
 
-Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, cũng đã được duyệt và gộp. Khu thứ ba là chợ Đồng Xuân (mục ngay trên). Khu nào chưa được duyệt thì không gộp `main`.
+Chủ dự án muốn làm đẹp và đúng hẳn **từng khu một**, xong khu nào thì xem trước khu đó. Cổng Ô Quan Chưởng đã xem và đã gộp `main`. Phố Hàng Chiếu, từ cổng tới ngã tư Đồng Xuân – Hàng Đường – Hàng Mã, cũng đã được duyệt và gộp. Chợ Đồng Xuân và phố Đồng Xuân (mục ngay trên) cũng đã được duyệt và gộp. Khu thứ tư chưa chọn. Khu nào chưa được duyệt thì không gộp `main`.
 
 - [x] Hàng cây già hai bên nghiêng ra lòng đường, tán chạm nhau thành vòm, nắng lọt xuống thành đốm.
 - [x] Tim đường vạch vàng nét đứt, hai mép vạch trắng, vạch sang đường ở đầu tây.
