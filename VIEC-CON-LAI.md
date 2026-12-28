@@ -19,9 +19,9 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
 
-## Người đi bộ, khu Ô Quan Chưởng và phố Hàng Chiếu — CHỜ CHỦ DỰ ÁN XEM (28/12/2026)
+## Người đi bộ, khu Ô Quan Chưởng và phố Hàng Chiếu — XONG, đã gộp `main` (28/12/2026)
 
-Chủ dự án muốn phố có người đi lại và có các hoạt động, máy tự gieo ngẫu nhiên, làm từng loại một và từng khu một. Loại đầu tiên là người đi bộ, khu đầu tiên là cổng Ô Quan Chưởng và phố Hàng Chiếu. Chưa duyệt thì chưa gộp `main`, chưa mở sang khu khác.
+Chủ dự án muốn phố có người đi lại và có các hoạt động, máy tự gieo ngẫu nhiên, làm từng loại một và từng khu một. Loại đầu tiên là người đi bộ, khu đầu tiên là cổng Ô Quan Chưởng và phố Hàng Chiếu. Chủ dự án đã duyệt. Khu hoặc loại hoạt động kế tiếp chưa chọn; phần nào chưa duyệt thì không gộp `main`.
 
 - [x] Mười kiểu người: nam, nữ, người đội nón lá mặc đồ bộ hoa, ông bà cụ, học sinh, khách nước ngoài đeo ba lô. Màu da, quần áo, dáng đi, tốc độ gieo ngẫu nhiên mỗi lần mở trang.
 - [x] Nhiều nhất 56 người quanh chỗ đứng. Có người đi một mình, đi đôi, dừng xem hàng, rẽ ở ngã tư, đi xuyên cổng, né nhau và né người xem.
