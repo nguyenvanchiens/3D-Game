@@ -45,6 +45,29 @@ Chỗ còn yếu: thỉnh thoảng hai người vẫn chạm vai hoặc lướt 
 
 Hình mẫu: [MakeHuman](https://github.com/makehumancommunity/makehuman), giấy phép CC0.
 
+### Làm lại dáng đi và hình người (28/12/2026) — xong, CHỜ chủ dự án xem, chưa gộp `main`
+
+Chủ dự án chê bản đầu "đi như người máy". Vẫn ở khu này, không thêm loại hoạt động mới.
+
+- [x] Bỏ dáng đi tính bằng công thức. Thay bằng chuyển động ghi từ người thật: 25 dáng đi, 4 dáng đứng. Mỗi kiểu người có 2–7 dáng hợp tuổi, mỗi người gieo một dáng, tốc độ theo đúng dáng ấy.
+- [x] Bàn chân đang tì đất được ghim lại, gối tự gập cho khớp. Rẽ theo đường cong, vào cua thì chậm lại, dừng và khởi hành có đà, lúc đứng thì đổi chân và nhìn quanh.
+- [x] Hình người: ngón tay hơi cong, chân tóc tơi thành sợi, da có sắc độ, quai ba lô vòng xuống nách, cổ áo kín.
+- [x] Đi đôi: mỗi người bước nhịp riêng, dừng thì đứng cạnh nhau, không còn chồng lên nhau.
+
+| Phép đo (Intel UHD 730, chưa thử máy yếu thật) | Kết quả |
+|---|---|
+| `nguoi-chan.mjs`, chân trụ trượt | ba lần gieo: đi đều 6–7 cm mỗi mét đường, rẽ 11–12 cm, dừng và khởi hành 17–23 cm (trước khi ghim: 7, 16, 40) |
+| Khớp đổi vận tốc nhiều nhất trong một khung | 2–2,3 m/s, là lúc gót chạm đất (trước khi sửa có cú 18 m/s) |
+| Theo dõi 25 giây, hai chỗ; thêm 20 giây khi máy tắt hiệu ứng chuyển động | không ai hiện, biến hay nhảy chỗ trước mắt |
+| Đoạn ngắn Hàng Chiếu, xen kẽ với bản ở `main` | 55 và 54 hình mỗi giây, bản `main` 50 và 52; khựng lớn nhất 56–75 ms |
+| 6 ranh giới Hàng Chiếu (tắt người để so ảnh) | cao nhất 2,5 % |
+| `hong.mjs` | đủ ca đạt |
+| `ro.mjs`, qua 24 ô | mảng trong khung 574–789 MB, lên xuống, không tăng dần (bản `main` 552–864) |
+
+Chỗ còn yếu: thỉnh thoảng hai người đi ngược chiều vẫn chạm vai. Lúc dừng và khởi hành chân còn trôi vài cm. Quần áo chưa có nếp gấp theo chuyển động, mặt không có biểu cảm. Dáng đi được ghi trong phòng thu của một trường đại học ở Mỹ, không phải trên phố Hà Nội.
+
+Nguồn dáng đi: kho chuyển động của Đại học Carnegie Mellon. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
 ## Chợ Đồng Xuân và phố Đồng Xuân — XONG, đã gộp `main` (28/12/2026)
 
 - [x] Tượng đài "Hà Nội mùa đông 1946" về đúng góc sân phía Hàng Khoai, tựa vào khối nhà, quay ra phố, theo ảnh khánh thành sau tu bổ 18/12/2026. Trước đây đặt sai 5–10 m, sát mép đường. Làm lại nền ba tấm nâu bạc, bệ đá đen, luống cúc, bục biển công trình, bảng đồng, đèn chiếu ban tối.

@@ -30,8 +30,8 @@ Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, ca
 | `ma/khu-tay.js`, `ma/noi-den.js` | Vật liệu riêng và vị trí của 5 khu vẽ tay. |
 | `khu/*.js` | 5 khu vẽ tay: Ô Quan Chưởng, Nhà thờ Lớn, Tạ Hiện, chợ Đồng Xuân, Hồ Gươm. |
 | `khu/nghe/`, `khu/moc/` | Phố nghề; công trình riêng. |
-| `ma/nguoi.js` | Người đi trên phố: dáng đi, tìm lối, né nhau, vẽ. |
-| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js`, `ma/nguoi-mau.js` | Dữ liệu sinh tự động, đừng sửa tay. |
+| `ma/nguoi.js` | Người đi trên phố: áp dáng đi, ghim chân xuống đất, tìm lối, né nhau, vẽ. |
+| `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js`, `ma/nguoi-mau.js`, `ma/nguoi-dang.js` | Dữ liệu sinh tự động, đừng sửa tay. |
 | `ma/goi.js` | Bản đóng gói sinh tự động, đừng sửa tay. |
 | `ban-cu/`, `ve-thu/` | Bản đồ đầu tiên và trang chuyển hướng cũ, chỉ để lưu. |
 
@@ -62,6 +62,8 @@ Muốn lấy OpenStreetMap mới hơn: chạy câu hỏi trong `tools/overpass.t
 ## Sinh lại người mẫu (ít khi cần)
 
 Mười kiểu người sinh từ MakeHuman (https://github.com/makehumancommunity/makehuman, hình mẫu CC0). Tải bản đó về `<thư mục nháp>/makehuman` rồi chạy `python tools/nguoi.py <thư mục nháp>`, sau đó đóng gói lại.
+
+Dáng đi, dáng đứng lấy từ chuyển động ghi của người thật, kho CMU (http://mocap.cs.cmu.edu, dùng tự do). Tải các tệp BVH cần dùng (tên ghi trong `DI`, `DUNG` ở đầu `tools/dang-nguoi.py`) từ `https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/<sss>/<tệp>.bvh` về `<thư mục nháp>/cmu/bvh`, chạy `python tools/dang-nguoi.py <thư mục nháp>`, ra `ma/nguoi-dang.js`. Kiểu người nào dùng dáng nào thì khai ở `DI` trong `ma/nguoi.js`.
 
 ## Kiểm tra
 
@@ -100,6 +102,9 @@ Cần Node 22 trở lên và Chrome. Chrome nằm chỗ khác thì đặt biến
 
     # theo dõi đám người 40 giây: có ai hiện hay biến trước mắt, nhảy chỗ, xuyên nhau không (hien, bien, nhay phải rỗng)
     node kiem-tra/nguoi.mjs anh-thu "a@x=100&z=-355&yaw=-0.17@1@1@$(sed 1d kiem-tra/nguoi-di.js | sed 's/GIAY/40/')"
+
+    # chân trụ trượt bao nhiêu, có khớp nào giật không, lúc đi đều, rẽ, dừng, khởi hành (không cần trình duyệt)
+    node kiem-tra/nguoi-chan.mjs 30
 
     # tự đi hết đoạn 1; số 1 là chạy nhanh, số 0 là đi thường (khi đó cho 200 giây)
     node kiem-tra/tour3.mjs anh-thu di 110 1 "159,-364.6" "81,-351" "-3,-337.4" "-87,-322.8" "-114,-333" "-153.7,-417.3"

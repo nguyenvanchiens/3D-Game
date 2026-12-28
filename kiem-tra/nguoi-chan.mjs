@@ -1,0 +1,16 @@
+// node kiem-tra/nguoi-chan.mjs [giây] : cho đám người đi trên phố giả (không cần trình duyệt), đo lúc đi đều, lúc rẽ, lúc dừng hay khởi hành:
+// bàn chân thấp nhất trượt bao nhiêu cm trên mỗi mét đi, và có khớp nào giật (đổi vận tốc đột ngột) không
+import fs from 'fs'; globalThis.window = globalThis; for (const f of ['ma/nguoi-mau.js', 'ma/nguoi-dang.js', 'ma/nguoi.js']) (0, eval)(fs.readFileSync(f, 'utf8'));
+const duong = []; for (let i = -2; i <= 2; i++) { const a = [80, 0, 'n' + i], b = [80, 0, 'd' + i]; for (let k = -90; k <= 90; k += 15) { a.push(k, i * 30); b.push(i * 30, k); } duong.push(a, b); } // [bề ngang x10, ..., toạ độ]
+NGUOI.nap({ mau: MAUNGUOI, dang: DANGNGUOI, duong, vung: [[0, 0, 100]] });
+const CANH = { thong: () => true, nen: () => 0, nha: () => false, mat: { x: 0, z: 0, yaw: 0, ngam: 1 } }, dt = 1 / 60, GIAY = +process.argv[2] || 40, S = {}, giat = [], cu = new Map(); let now = 0;
+const cam = { matrixWorld: { elements: new Array(16).fill(0) }, fov: 50, aspect: 1.7 }, goc = [0, 0];
+for (let f = 0; f < GIAY * 60; f++) { now += 1000 * dt; NGUOI.nhip(now, CANH, cam, goc); if (f < 60) continue;
+  for (const p of NGUOI.DS) { if (!p.co_) { cu.delete(p); continue; } const [G, T] = NGUOI.tinh(p), hx = Math.cos(p.huong), hz = Math.sin(p.huong), k = p.co, J = p.m.J, P = [];
+    const w = (x, y, z) => [p.x + (x * -hz + z * hx) * k, y * k, p.z + (x * hx + z * hz) * k]; for (let i = 0; i < 21; i++) P.push(w(...T[i])); // trái của người là bên trái hướng đi
+    for (const [c, n] of [[15, 16], [19, 20]]) for (const [b, z] of [[c, p.m.got[0] + .035 - J[c][2]], [n, 0]]) { const q = G[b], t = T[b], y = -.012 - J[b][1]; P.push(w(t[0] + q[1] * y + q[2] * z, t[1] + q[4] * y + q[5] * z, t[2] + q[7] * y + q[8] * z)); }
+    const o = cu.get(p); if (o && o.m === p.m && Math.hypot(p.x - o.x, p.z - o.z) < .1) { const loai = p.v < .02 && o.v < .02 ? Math.abs(p.w) > .08 ? 'xoay tại chỗ' : 'đứng' : p.v < p.vT * .85 ? 'chậm, dừng, khởi hành' : Math.abs(p.w) > .25 ? 'rẽ' : 'đi đều', s = S[loai] ||= { di: 0, tr: 0, n: 0, gmax: 0 };
+      let b = 21; for (let i = 22; i < 25; i++) if (Math.hypot(P[i][0] - o.P[i][0], P[i][2] - o.P[i][2]) + P[i][1] * 2 < Math.hypot(P[b][0] - o.P[b][0], P[b][2] - o.P[b][2]) + P[b][1] * 2) b = i; s.tr += Math.hypot(P[b][0] - o.P[b][0], P[b][2] - o.P[b][2]); s.di += p.v * dt; s.n++;
+      const V = P.map((q, i) => q.map((v, e) => (v - o.P[i][e]) / dt)); if (o.V) for (let i = 0; i < 21; i++) { const a = Math.hypot(...V[i].map((v, e) => v - o.V[i][e])); s.gmax = Math.max(s.gmax, a); if (a > 1.2) giat.push([p.m.ten, i, +a.toFixed(2), loai, +(f / 60).toFixed(2), p.hang, +p.g.toFixed(2), p.m.ten && window.NGUOI.dangTen[p.di], p.kd, +p.v.toFixed(2), +o.v.toFixed(2)]); } cu.set(p, { m: p.m, x: p.x, z: p.z, v: p.v, P, V }); } else cu.set(p, { m: p.m, x: p.x, z: p.z, v: p.v, P }); } }
+for (const k in S) { const s = S[k]; console.log(k.padEnd(24), 'mẫu', s.n, ' trượt', (s.tr / s.n / dt * 100).toFixed(1), 'cm/giây', s.di > 1 ? ' = ' + (s.tr / s.di * 100).toFixed(1) + ' cm mỗi mét' : '', ' đổi vận tốc lớn nhất trong một khung', s.gmax.toFixed(2), 'm/s'); }
+console.log('giật (> 1,2 m/s trong một khung):', giat.length, JSON.stringify(giat.sort((a, b) => b[2] - a[2]).slice(0, 14)));

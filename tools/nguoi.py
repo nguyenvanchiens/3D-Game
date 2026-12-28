@@ -91,6 +91,17 @@ def cothe(mon):
             for c_ in conchau(f'finger{f}-1.{s}'):
                 for i, k in WT.get(c_, []): w[int(i)] += k
             p = dau_(V, f'finger{f}-1.{s}'); q = duoi_(V, f'finger{f}-3.{s}'); d = (q - p) @ ngang / max(1e-3, (q - p) @ doc); m = w > 0; t = np.clip((V[m] - p) @ doc, 0, None); V[m] -= ngang * (d * .75 * t * np.clip(w[m], 0, 1))[:, None]
+    for s, sx in (('L', 1), ('R', -1)): # tay buông: các ngón cong nhẹ vào lòng, ngón út cong hơn; ngón cái khép lại
+        def xoay_quanh(V, ten, truc, goc): # quay mọi đỉnh thuộc đốt này và các đốt sau quanh khớp
+            w = np.zeros(NV)
+            for c_ in conchau(ten):
+                for i, k in WT.get(c_, []): w[int(i)] += k
+            w = np.clip(w, 0, 1); m = w > 0; p = dau_(V, ten); d = V[m] - p; t = truc / np.linalg.norm(truc); a = (goc * w[m])[:, None]; V[m] = p + d * np.cos(a) + np.cross(t, d) * np.sin(a) + t * (d @ t)[:, None] * (1 - np.cos(a))
+        long = np.array([-sx * .75, -.65, 0.])
+        for f in (2, 3, 4, 5):
+            for j, g in ((1, 16), (2, 24), (3, 16)):
+                ngang = dau_(V, 'finger5-1.' + s) - dau_(V, 'finger2-1.' + s); d = duoi_(V, f'finger{f}-3.{s}') - dau_(V, f'finger{f}-{j}.{s}'); chieu = np.sign(np.cross(ngang, d) @ long); xoay_quanh(V, f'finger{f}-{j}.{s}', ngang * chieu, np.radians(g * (1 + .16 * (f - 2))))
+        c = dau_(V, 'finger1-1.' + s); d = duoi_(V, 'finger1-3.' + s) - c; e = dau_(V, 'finger3-1.' + s) - dau_(V, 'wrist.' + s); xoay_quanh(V, 'finger1-1.' + s, np.cross(d, e), np.radians(20)); xoay_quanh(V, 'finger1-2.' + s, np.cross(duoi_(V, 'finger1-3.' + s) - dau_(V, 'finger1-2.' + s), e), np.radians(14))
     V[:, 1] -= V[np.unique(TRI['body'])][:, 1].min(); return V
 def khung(V):
     J = {'hong': (dau_(V, 'pelvis.L') + dau_(V, 'pelvis.R')) / 2 if 'pelvis.L' in SK['bones'] else dau_(V, 'root'), 'bung': dau_(V, 'spine04'), 'nguc': dau_(V, 'spine02'), 'co': dau_(V, 'neck01'), 'dau': dau_(V, 'head')}
@@ -167,7 +178,7 @@ def ao(V, J, tay=.62, dai=0., day=.011, rong=.94, co=None, id=1):
         for x, y, r0, r1 in (('tay', 'cang', .058, .062), ('cang', 'ban', .055, .043)):
             t, v = truc(P, J[x + s], J[y + s]); l = np.linalg.norm(v, axis=1); w = W[:, xi(x + s)]; rr = (r0 + (r1 - r0) * np.clip(t, 0, 1)) * (J['dau'][1] / 1.38) * (1.05 if day > .011 else .95); k = 1 + (np.maximum(l, rr) / np.maximum(l, 1e-6) - 1) * np.clip(w * 1.2 - .2, 0, 1); P = P + v * (k - 1)[:, None]
     P = muot(P, F, 3); m = M(P, W, F, id); m.cat(P[:, 1] - (J['duiL'][1] - .075 - dai)) # gấu áo
-    c = J['co'] + np.array([0, .035, .01]); P = m.P; m.cat(np.where(tong(m.W, 'co', 'dau') > .02, np.linalg.norm((P - c) * [1, 1.0, 1], axis=1) * 0 + (c[1] + co - P[:, 1] + (P[:, 2] - c[2]) * -.55), 1)) # cổ áo
+    c = J['co'] + np.array([0, .035, .01]); P = m.P; m.cat(np.where(np.abs(P[:, 0]) < .13, c[1] + co - P[:, 1] + (P[:, 2] - c[2]) * -.55, 1)) # cổ áo
     for s in 'LR':
         e = tay * 2; x, y, t0 = (('tay', 'cang', e) if e < 1 else ('cang', 'ban', e - 1)); t, _ = truc(m.P, J[x + s], J[y + s]); w = tong(m.W, 'tay' + s, 'cang' + s, 'ban' + s); m.cat(np.where(w > .5, t0 - t, 1))
     I = np.unique(TRI['helper-tights']); L_ = V[I]; day_quan = L_[(np.abs(L_[:, 0]) < .02) & (L_[:, 1] > J['ongL'][1]) & (L_[:, 1] < J['bung'][1])][:, 1].min(); m.gau = max(J['duiL'][1] - .055 - dai, day_quan + .012); return m
@@ -190,9 +201,9 @@ def giay(V, J, co=.045, day=.008, id=3):
 def toc(V, J, day=.018, gay=.0, tran=.045, id=4, mai=1., ho=0): # tóc ôm đầu: lấy da đầu phía trên đường chân tóc, tai được san phẳng
     F = TRI['body']; mat = V[np.unique(TRI['helper-l-eye'])].mean(0); mat2 = V[np.unique(TRI['helper-r-eye'])].mean(0); tamd = np.array([0, mat[1] + .035, (mat[2] - .085)]); q = J['dau'][1] / 1.38; tai = V[TAI].mean(0) if 0 else np.array([abs(V[TAI][:, 0]).mean(), V[TAI][:, 1].mean(), V[TAI][:, 2].mean()])
     m = M(V.copy(), W0.copy(), F, id, A=TAI.astype(float)); m.F = F[(W0[F, xi('dau')].min(1) + W0[F, xi('co')].min(1)) > .5]; m.gon(); P = m.P; P[:] = muot(P, m.F, 260, .9, m.A > 0); P[:] = muot(P, m.F, 12, .5); m.A = m.A * 0
-    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; yt = mat[1] + tran * q + .02 * q - np.clip(x / (.06 * q), 0, 1) ** 3 * .028 * q # chân tóc trước trán, hõm xuống hai thái dương
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; yt = mat[1] + tran * q + .014 * q - np.clip(x / (.06 * q), 0, 1) ** 3 * .028 * q # chân tóc trước trán, hõm xuống hai thái dương
     truoc = np.clip((z - tai[2] - .012 * q) / (.03 * q), 0, 1); mai_ = mat[1] - .012 * q * mai; sau = tai[1] - .035 * q - gay; gan = np.clip((z - tai[2]) / (.02 * q) + .5, 0, 1); L = np.where(z > tai[2] + .012 * q, mai_ + (yt - mai_) * truoc, sau + (mai_ - sau) * gan)
-    L = np.where(ho * (np.abs(z - tai[2] - .004 * q) < .03 * q), np.maximum(L, tai[1] + .03 * q - ((z - tai[2] - .004 * q) / (.03 * q)) ** 2 * .02 * q), L); f = (y - L) * 1.; d = np.clip(f / (.028 * q), 0, 1) ** .6 * (np.clip((y - mat[1]) / (.075 * q), .32, 1) if ho else 1); N = phap(P, m.F); rng = np.sin(P[:, 0] * 190 + P[:, 2] * 60) * np.sin(P[:, 2] * 170 + P[:, 1] * 90) * .0022; m.P = P + N * (.003 + (day + rng) * d)[:, None] + np.array([0, .4, 0]) * (day * d * np.clip(N[:, 1], 0, 1))[:, None]; m.cat(f); m.vien(.004, .006); return m
+    L = np.where(ho * (np.abs(z - tai[2] - .004 * q) < .03 * q), np.maximum(L, tai[1] + .03 * q - ((z - tai[2] - .004 * q) / (.03 * q)) ** 2 * .02 * q), L); f = (y - L) * 1.; d = np.clip(f / (.028 * q), 0, 1) ** .6 * (np.clip((y - mat[1]) / (.075 * q), .32, 1) if ho else 1); N = phap(P, m.F); rng = np.sin(P[:, 0] * 190 + P[:, 2] * 60) * np.sin(P[:, 2] * 170 + P[:, 1] * 90) * .0022; m.P = P + N * (.003 + (day + rng) * d)[:, None] + np.array([0, .4, 0]) * (day * d * np.clip(N[:, 1], 0, 1))[:, None]; m.A = np.clip(f / (.02 * q), 0, 1); m.cat(f); m.vien(.004, .006); return m
 def ong_(tam, rx, rz, W, id, K=14, kin=True): # ống loft qua các tâm
     P, WW, F = [], [], []; n = len(tam)
     for i in range(n):
@@ -202,7 +213,7 @@ def ong_(tam, rx, rz, W, id, K=14, kin=True): # ống loft qua các tâm
     if kin:
         for i, dao in ((0, 1), (n - 1, 0)):
             c = len(P); P.append(np.array(tam[i])); WW.append(W[i]); F += [[c, i * K + (k + 1) % K, i * K + k] if dao else [c, i * K + k, i * K + (k + 1) % K] for k in range(K)]
-    return M(np.array(P, float), np.array(WW), np.array(F), id)
+    return M(np.array(P, float), np.array(WW), np.array(F), id, A=np.ones(len(P)))
 def nang(**k): w = np.zeros(21); [w.__setitem__(xi(a), b) for a, b in k.items()]; return w / w.sum()
 def toc_dai(V, J, dai=.24, day=.03): # mái tóc dài xoã sau lưng
     q = J['dau'][1] / 1.38; c = J['dau'] + np.array([0, .075, -.02]) * q; L = []; rx, rz, W = [], [], []
@@ -233,7 +244,7 @@ def balo(V, J, k=1.): # ba lô: thân bo góc và hai quai
     than = M(np.array(P), np.tile(W, (len(P), 1)), np.array(F), 7); ra = [than]
     A = M(*vai_vai(V, J, 0, 0, 0), 7); A.P = muot(A.P, A.F, 5) + phap(A.P, A.F) * .0215 # quai: dải cắt từ thân áo
     for s in (1, -1):
-        b = M(A.P.copy(), A.W.copy(), A.F.copy(), 7); x0 = J['tayL'][0] * .62; b.cat(np.where(tong(b.W, 'hong', 'bung', 'nguc', 'vaiL', 'vaiR', 'co') > .6, .021 * q - np.abs(b.P[:, 0] * s - x0), -1)); b.cat(b.P[:, 1] - (J['nguc'][1] - .1 * q)); ra.append(b.vien(.008, .002))
+        b = M(A.P.copy(), A.W.copy(), A.F.copy(), 7); x0 = J['tayL'][0] * .62; b.F = b.F[(tong(b.W, 'hong', 'bung', 'nguc', 'vaiL', 'vaiR', 'co')[b.F] > .5).all(1)]; b.gon(); xq = lambda P: x0 + np.where(P[:, 2] > J['nguc'][2] - .02, np.clip(J['nguc'][1] + .0 * q - P[:, 1], 0, None) * .75, 0); b.cat(b.P[:, 0] * s - xq(b.P) + .021 * q); b.cat(xq(b.P) + .021 * q - b.P[:, 0] * s); b.cat(b.P[:, 1] - (J['nguc'][1] - .16 * q)); ra.append(b.vien(.008, .002))
     return ra
 
 def mat_nguoi(V, J, nu=1): # con ngươi, lông mi
@@ -241,7 +252,7 @@ def mat_nguoi(V, J, nu=1): # con ngươi, lông mi
     for s in 'lr': F = TRI[f'helper-{s}-eye']; ra.append(M(V.copy(), np.tile(nang(dau=1), (NV, 1)), F, 5).gon()); F = TRI[f'helper-{s}-eyelashes-1']; ra += [M(V.copy(), np.tile(nang(dau=1), (NV, 1)), F, 8).gon()] if nu else []
     return ra
 def cat_da(m, J, kieu): # bỏ phần da nằm dưới quần áo
-    P, W = m.P, m.W; giu = tong(W, 'dau') > .02; co = J['co'][1] - .06; giu |= (tong(W, 'co', 'dau', 'nguc', 'vaiL', 'vaiR') > .5) & (P[:, 1] > co) & (np.hypot(P[:, 0], P[:, 2] - J['co'][2] - .01) < .068); f = np.where(giu, 1., -1.)
+    P, W = m.P, m.W; giu = tong(W, 'dau') > .02; co = J['co'][1] - .095; giu |= (tong(W, 'co', 'dau', 'nguc', 'vaiL', 'vaiR') > .5) & (P[:, 1] > co) & (np.hypot(P[:, 0], P[:, 2] - J['co'][2] - .01) < .08); f = np.where(giu, 1., -1.)
     for s in 'LR':
         e = kieu['tay'] * 2; x, y, t0 = (('tay', 'cang', e) if e < 1 else ('cang', 'ban', e - 1)); t, _ = truc(P, J[x + s], J[y + s]); w = tong(W, 'tay' + s, 'cang' + s, 'ban' + s); f = np.where((w > .5) & (t > t0 - .12), 1, f)
         e = kieu['quan'] * 2; x, y, t0 = (('dui', 'ong', e) if e < 1 else ('ong', 'chan', e - 1)); t, _ = truc(P, J[x + s], J[y + s]); w = tong(W, 'dui' + s, 'ong' + s); f = np.where((w > .5) & (t > t0 - .12), 1, f)
