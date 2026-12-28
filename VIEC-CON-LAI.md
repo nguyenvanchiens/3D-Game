@@ -45,7 +45,7 @@ Chỗ còn yếu: thỉnh thoảng hai người vẫn chạm vai hoặc lướt 
 
 Hình mẫu: [MakeHuman](https://github.com/makehumancommunity/makehuman), giấy phép CC0.
 
-### Làm lại dáng đi và hình người (28/12/2026) — xong, CHỜ chủ dự án xem, chưa gộp `main`
+### Làm lại dáng đi và hình người (28/12/2026) — XONG, đã duyệt và gộp `main`
 
 Chủ dự án chê bản đầu "đi như người máy". Vẫn ở khu này, không thêm loại hoạt động mới.
 
