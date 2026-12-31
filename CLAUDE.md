@@ -31,6 +31,7 @@ Máy yếu nhất phải chạy được: màn hình 2560×1440 phóng 125 %, ca
 | `khu/*.js` | 5 khu vẽ tay: Ô Quan Chưởng, Nhà thờ Lớn, Tạ Hiện, chợ Đồng Xuân, Hồ Gươm. |
 | `khu/nghe/`, `khu/moc/` | Phố nghề; công trình riêng. |
 | `ma/nguoi.js` | Người đi trên phố: áp dáng đi, ghim chân xuống đất, tìm lối, né nhau, vẽ. |
+| `ma/tro-choi.js`, `ma/tro-choi.css` | Trò chơi giải mã "Người giữ cửa" ở cổng Ô Quan Chưởng: truyện, sổ, năm câu đố. Đọc thẳng, không nằm trong gói. |
 | `khu/o/`, `khu/cay.js`, `khu/nha-bong.js`, `khu/cay-ho.js`, `ma/nguoi-mau.js`, `ma/nguoi-dang.js` | Dữ liệu sinh tự động, đừng sửa tay. |
 | `ma/goi.js` | Bản đóng gói sinh tự động, đừng sửa tay. |
 | `ban-cu/`, `ve-thu/` | Bản đồ đầu tiên và trang chuyển hướng cũ, chỉ để lưu. |
@@ -43,11 +44,13 @@ Phố làm kỹ theo ảnh (hiện có Hàng Chiếu) khai thêm trong `khu/nghe
 
 Người đi bộ là một đám dùng chung cho mọi cảnh, tính theo toạ độ chung, nên qua ranh giới ô không ai đổi chỗ. Người được vẽ thẳng lên màn hình ở mỗi khung (`hienDoi`, `show` trong `ma/canh.js`), cùng chỗ với cờ và dây điện; phố không phải vẽ lại. Khu nào có người thì khai ở `NGUOIO` (`ma/khung.js`): tâm x, z và bán kính. Người chỉ được gọi ra hoặc cất đi ở chỗ người xem không nhìn thấy. Vẽ người tốn chừng 1 ms mỗi khung trên card tích hợp; đừng để tăng, vì khâu hiện hình quá 9,5 ms là trang tụt xuống nhịp 30 hình mỗi giây.
 
+Trò chơi nằm hẳn sau nút "Chơi giải mã": không bấm thì trang vẫn mở ra để ngắm cảnh, không có nhân vật hay đốm sáng nào. Trò chơi gửi `{ tro: { vai, dom } }` vào khung con; `NGUOI.tro` (`ma/nguoi.js`) dựng người đóng vai đứng một chỗ, luôn mặc y như nhau, và đốm sáng chỉ chỗ. Chỗ đứng, chỗ nhìn khai ở `DIEM` theo toạ độ riêng của cổng. Bốn số khoá 3-4-3-1 (vòm, mái, chữ, hốc bia) đếm trên cổng, nên sửa hình cổng thì phải soát lại. Trang kết phải tách rõ chuyện có nguồn và chuyện đặt ra.
+
 ## Sửa xong phải đóng gói lại
 
     python tools/dong-goi.py
 
-Trang chính đọc `ma/goi.js`. Chỉ `ma/khung.js`, `ma/khu-tay.js`, `ma/noi-den.js` là đọc thẳng. Trên Windows, nếu Python báo lỗi chữ có dấu thì đặt biến `PYTHONUTF8=1`.
+Trang chính đọc `ma/goi.js`. Chỉ `ma/khung.js`, `ma/khu-tay.js`, `ma/noi-den.js`, `ma/tro-choi.js`, `ma/tro-choi.css` là đọc thẳng. Trên Windows, nếu Python báo lỗi chữ có dấu thì đặt biến `PYTHONUTF8=1`.
 
 ## Cắt lại dữ liệu phố (ít khi cần)
 
@@ -105,6 +108,10 @@ Cần Node 22 trở lên và Chrome. Chrome nằm chỗ khác thì đặt biến
 
     # chân trụ trượt bao nhiêu, có khớp nào giật không, lúc đi đều, rẽ, dừng, khởi hành (không cần trình duyệt)
     node kiem-tra/nguoi-chan.mjs 30
+
+    # tự chơi trọn trò giải mã bằng phím, chuột; thêm cỡ màn hình và chữ cham để thử điện thoại (các cỡ chạy song song được)
+    node kiem-tra/tro-choi.mjs
+    node kiem-tra/tro-choi.mjs 390x844 cham
 
     # tự đi hết đoạn 1; số 1 là chạy nhanh, số 0 là đi thường (khi đó cho 200 giây)
     node kiem-tra/tour3.mjs anh-thu di 110 1 "159,-364.6" "81,-351" "-3,-337.4" "-87,-322.8" "-114,-333" "-153.7,-417.3"

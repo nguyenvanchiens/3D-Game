@@ -1,6 +1,6 @@
 # Việc còn lại
 
-Cập nhật 28/12/2026. Làm từ trên xuống, xong hẳn một đoạn mới sang đoạn sau. Cách chạy và cách kiểm tra: xem [CLAUDE.md](CLAUDE.md).
+Cập nhật 31/12/2026. Làm từ trên xuống, xong hẳn một đoạn mới sang đoạn sau. Cách chạy và cách kiểm tra: xem [CLAUDE.md](CLAUDE.md).
 
 Số đo bên dưới lấy trên máy yếu (Intel UHD 620 / MX130). Sang máy khoẻ, việc đầu tiên là đo lại để có mốc mới.
 
@@ -18,6 +18,21 @@ Người làm **tự kiểm tra và tự nghiệm thu**: chủ dự án không m
 - [ ] Không làm hỏng đoạn đã đạt trước đó: chạy lại `tour3` của các đoạn ấy.
 
 Các mức 0,2 s và 5 % là mức đề ra để có chỗ dừng, không phải số đã đạt được.
+
+## Trò chơi giải mã "Người giữ cửa" ở Ô Quan Chưởng — LÀM XONG, CHỜ DUYỆT (31/12/2026)
+
+Chủ dự án muốn một trò chơi có cốt truyện, đi giải mã, chỉ trong khu Ô Quan Chưởng. Đang ở nhánh `game-o-quan-chuong`, chưa gộp `main`.
+
+- [x] Truyện: ông Cẩn đứng trước cổng nhờ giải cuốn sổ gác của cụ tổ, lính gác năm 1873, để tìm tên ông Chưởng cơ. Năm trang: ghép tên ba chữ trên vòm; in bản rập và tính năm dựng bia; tìm viên gạch lúc tối rồi mở khoá bốn số; dịch hồi trống; gọi tên ông.
+- [x] Mỗi trang ba mức gợi ý, mức cuối là lời giải. Trả lời sai thì được chỉ sai ở đâu. Tự nhớ chỗ chơi dở.
+- [x] Trang kết ghi riêng chuyện có nguồn và chuyện đặt ra.
+- [x] `tro-choi.mjs` chơi trọn từ đầu đến cuối ở 2048×1152 (phóng 125 %), 1366×768 và điện thoại 390×844: đạt hết, không lỗi trang.
+- [x] Phần cũ không hỏng: ranh giới Hàng Chiếu đổi nhiều nhất 2,5 %; `hong.mjs` đủ ca đạt; không ai hiện, biến, nhảy chỗ trước mắt, không ai chạm vào ông Cẩn; 52 hình/giây, bằng `main`; lúc đang chơi, đứng trước cổng: 54.
+- [x] Bỏ một dáng đứng làm người ngoẹo cổ tới 32 độ (áp cho cả người đi phố).
+
+Nguồn: cổng dựng 1749, tên Đông Hà Môn, bia 1881 của Tổng đốc Hoàng Diệu, viên Chưởng cơ và khoảng một trăm lính năm 1873, chuyện giữ cổng không cho phá: [VTC News](https://vtcnews.vn/ten-goi-o-quan-chuong-co-y-nghia-gi-ar1033049.html), [Nhân Dân](https://nhandan.vn/cua-o-duy-nhat-con-lai-cua-ha-noi-post837255.html), [VTC News](https://vtcnews.vn/ngam-di-tich-o-quan-chuong-gan-300-nam-tuoi-cua-thu-do-ar851104.html), [Wikipedia](https://vi.wikipedia.org/wiki/%C3%94_Quan_Ch%C6%B0%E1%BB%9Fng). Wikipedia ghi chuyện trận 1873 chưa được xác minh.
+
+Còn yếu: chưa có người thật chơi thử nên "15 phút" và độ khó là ước lượng; chưa nghe tiếng trống bằng tai, mới kiểm nhịp trống trên hình; khoá chuột mới thử bằng giả lập vì Chrome ẩn không cho khoá; chưa tìm được nguyên văn tấm bia nên bản rập chỉ vẽ lại dòng niên hiệu; chưa thử trên máy yếu.
 
 ## Người đi bộ, khu Ô Quan Chưởng và phố Hàng Chiếu — XONG, đã gộp `main` (28/12/2026)
 

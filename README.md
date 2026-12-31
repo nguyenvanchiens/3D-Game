@@ -9,6 +9,7 @@ Tải kho về, mở `index.html` bằng Chrome hoặc Edge. Không cần cài g
 - Mở ra là chế độ ngắm cảnh: kéo để xoay, lăn chuột để lại gần.
 - Bấm **Đi dạo** để đi bộ: phím W A S D, chuột để nhìn, giữ Shift để đi nhanh, Esc để thôi.
 - Phím M mở bản đồ để chọn phố.
+- Bấm **Chơi giải mã** để chơi "Người giữ cửa" ở cổng Ô Quan Chưởng: năm câu đố, chừng 15 phút, có gợi ý, tự nhớ chỗ chơi dở. E để xem thứ đang nhìn, Q mở sổ, T đổi sáng, chiều, tối.
 
 ## Hai bản trong kho
 
@@ -29,4 +30,4 @@ Lấy bản ổn định: `git checkout ban-on-dinh`. Quay về bản đang làm
 
 - Đường, nhà, hồ, cây: © những người đóng góp OpenStreetMap, giấy phép ODbL.
 - Bề mặt và một số đồ vật quét 3D: Poly Haven, CC0.
-- three.js: giấy phép MIT. Phông Be Vietnam Pro: giấy phép OFL. Bản giấy phép nằm trong `ma/thu-vien/`.
+- three.js: giấy phép MIT. Phông Be Vietnam Pro, Playwrite Việt Nam, LXGW WenKai: giấy phép OFL. Bản giấy phép nằm trong `ma/thu-vien/`.

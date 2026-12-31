@@ -1,0 +1,47 @@
+/* Trò chơi "Người giữ cửa": trang vở ô ly, mực tím, chữ học trò. Màu men xanh, vàng dùng lại của trang chính. */
+:root{--muctim:#3a2a86;--oly:#b3bbea;--olymo:#e9ecfb;--giay:#fbfcff;--son:#c8261c;--vang:#f2b632;--thep:#39414d}
+.hanbia{font-family:'WenKai Bia','KaiTi',serif}
+#nutchoi{padding:9px 14px 10px;background:var(--vang);border-radius:5px;box-shadow:var(--bong);font-weight:700;white-space:nowrap}#nutchoi:hover{background:#ffcb57}
+#dau{flex-wrap:wrap}
+#viec{position:fixed;left:20px;top:74px;z-index:6;display:flex;align-items:stretch;max-width:min(430px,calc(100vw - 40px));background:var(--trang);border-radius:5px;box-shadow:var(--bong);overflow:hidden}#viec[hidden]{display:none}
+#viec p{margin:0;padding:9px 14px 10px;flex:1;min-width:0}#viec button{flex:none;border-left:1px solid #d5dae4;font-weight:700;color:var(--men);white-space:nowrap}
+kbd{display:inline-block;min-width:22px;padding:0 6px;font:700 13px/20px 'Be Vietnam Pro',sans-serif;text-align:center;border:1.5px solid currentColor;border-radius:4px}
+#tamnhin{position:fixed;left:50%;top:50%;z-index:5;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(20,26,38,.65);pointer-events:none}#tamnhin[hidden]{display:none}
+#moi{position:fixed;left:50%;top:calc(50% + 74px);transform:translateX(-50%);z-index:6;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--men);color:#fff;border-radius:5px;box-shadow:inset 0 0 0 2px var(--men),inset 0 0 0 3px #fff,var(--bong);font-weight:700;white-space:nowrap}#moi:hover{background:#1d53b8}#moi[hidden]{display:none}
+#thoai{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:7;width:min(660px,calc(100vw - 24px));padding:16px 20px 16px;background:var(--trang);border-radius:6px;box-shadow:var(--bong)}#thoai[hidden]{display:none}
+#thoai b{display:block;color:var(--men)}#thoai p{margin:2px 0 12px;font-size:18px;line-height:1.5;min-height:54px}
+.nut{padding:10px 18px;border-radius:5px;font-weight:700;background:var(--men);color:#fff}.nut:hover{background:#1d53b8}.nut.phu{background:#e6ebf4;color:var(--men)}.nut.phu:hover{background:#d5deee}.nut:disabled{background:#c5ccd8;color:#fff;cursor:default}
+.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* trang vở */
+#so{position:fixed;right:20px;top:20px;bottom:20px;z-index:7;width:min(560px,calc(100vw - 24px));display:flex;flex-direction:column;background:var(--giay);border-radius:4px;box-shadow:0 6px 30px rgba(10,16,40,.38);overflow:hidden;color:var(--muc)}#so[hidden]{display:none}
+#so.giua{right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+#sotab{display:flex;gap:4px;padding:10px 12px 0;background:var(--men)}#sotab button{padding:7px 14px 8px;color:#fff;border-radius:5px 5px 0 0;font-weight:700}#sotab button:hover{background:#2a5cc0}#sotab button[aria-selected=true]{background:var(--giay);color:var(--men)}#sotab button:disabled{opacity:.45;cursor:default;background:none}#sotab .dong{margin-left:auto;font-weight:500}
+#sotrang{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:28px 26px 26px 66px;--o:32px;background:linear-gradient(90deg,transparent 47px,#e59a9a 47px 48.5px,transparent 48.5px),linear-gradient(var(--oly) 1px,transparent 1px) 0 0/var(--o) var(--o),linear-gradient(90deg,var(--oly) 1px,transparent 1px) 0 0/var(--o) var(--o),linear-gradient(var(--olymo) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,var(--olymo) 1px,transparent 1px) 0 0/8px 8px,var(--giay);background-attachment:local}
+#sotrang:focus{outline:none}
+#sotrang h2{margin:0;font:400 27px/64px 'Playwrite VN',cursive;color:var(--muctim)}
+.chep{margin:0 0 32px;font:400 16.5px/32px 'Playwrite VN',cursive;color:var(--muctim);max-width:46ch}
+.viecso{margin:0 0 20px;padding:10px 14px;background:#fff;border-left:4px solid var(--vang);font-weight:600}
+/* mảnh giấy câu đố dán vào vở */
+.do{margin:0 0 20px;padding:18px;background:#fff;border:1.5px solid #c3cadb;border-radius:3px}.do>:first-child{margin-top:0}.do>:last-child{margin-bottom:0}.do h3{margin:0 0 6px;font-size:17px;line-height:1.35}.do p{margin:0 0 14px}
+.bao{min-height:22px;font-weight:600;color:var(--son)}.bao:empty{display:none}
+.giai{margin:0 0 20px;padding:14px 18px;background:#fff;border:1.5px solid var(--men);border-radius:3px;font-weight:600}
+.goiy{margin:0 0 20px;padding:0;list-style:none}.goiy li{padding:9px 14px;margin-bottom:6px;background:#fff6dc;border-radius:3px}
+/* 1: ba chữ */
+.bachu{display:flex;justify-content:center;gap:10px;margin-bottom:16px;padding:14px;background:#a99f8c;border:6px solid #857c6a;border-radius:3px}.bachu button{flex:1;max-width:120px;padding:4px 4px 10px;border-radius:3px;color:#fff}.bachu button:hover{background:#94896f}.bachu button[aria-pressed=true]{background:#7b715c;box-shadow:0 0 0 3px var(--vang)}
+.bachu .hanbia{display:block;font-size:74px;line-height:1.15;color:#4d6f9e;text-shadow:0 1px 0 #e4ddcb,1px 2px 2px rgba(0,0,0,.35)}.bachu i{display:block;font-style:normal;font-weight:700;font-size:18px;line-height:26px;border-top:2px dashed rgba(255,255,255,.75);padding-top:4px}
+.the{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.the button{padding:8px 14px;border:1.5px solid var(--men);border-radius:5px;color:var(--men);font-weight:700;background:#fff}.the button:hover{background:#e6ebf4}.the small{display:block;font-weight:500;font-size:13px;color:#566070}
+/* 2: bản rập */
+#rap{display:block;width:100%;max-width:300px;margin:0 auto 14px;border:1px solid #b8b3a4;cursor:crosshair;touch-action:none}
+.bangso{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;padding:0;list-style:none;font-weight:600}.bangso .hanbia{font-size:26px;line-height:32px;vertical-align:-3px;margin-right:6px}
+.o{width:150px;padding:9px 12px;font:700 20px/1.3 'Be Vietnam Pro',sans-serif;color:inherit;border:1.5px solid #8792a8;border-radius:5px;background:#fff}.o.dai{width:min(260px,100%)}
+/* 3: khoá bốn vòng */
+.khoa4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-bottom:14px;padding:16px;background:var(--thep);color:#fff;border-radius:6px}.khoa4 span{font-weight:600}.vong{display:flex;align-items:center;gap:4px}.vong button{width:40px;height:40px;padding:0;border-radius:5px;background:#566171;font-size:20px;font-weight:700}.vong button:hover{background:#6b7789}.vong output{width:44px;text-align:center;font-size:26px;font-weight:800;line-height:40px;background:#1e242d;border-radius:4px}
+/* 4: trống */
+.trong{display:flex;align-items:center;gap:18px;margin-bottom:14px}.trong svg{flex:none;width:104px;height:104px}.trong .mat{fill:#e9d3a4;transition:fill .12s}.trong .vanh{fill:none;stroke:#8e2f22;stroke-width:13;transition:stroke .12s}.trong.thung .mat{fill:var(--vang)}.trong.cac .vanh{stroke:var(--vang)}
+.bangtrong{border-collapse:separate;border-spacing:4px;margin:0 0 14px}.bangtrong th{font-size:13px;font-weight:600;color:#566070;padding:2px 6px;text-align:right}.bangtrong thead th{text-align:center}.bangtrong button{width:44px;height:40px;padding:0;border:1.5px solid #c3cadb;border-radius:4px;font-weight:700;font-size:17px}
+.bakhe{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:20px;font-weight:700}.bakhe span{width:42px;height:46px;border-bottom:3px solid var(--muctim);text-align:center;font-size:28px;line-height:46px;color:var(--muctim)}
+/* mở đầu, kết thúc */
+#so.giua #sotrang h2{font-size:33px}.haicot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:18px}.haicot section{background:#fff;padding:14px 16px;border:1.5px solid #c3cadb;border-radius:3px}.haicot h3{margin:0 0 6px;font-size:16px}.haicot ul{margin:0;padding-left:18px}.haicot li{margin-bottom:6px}.nguonchuyen{margin:0 0 16px;font-size:13.5px;background:#fff;padding:8px 12px}.nguonchuyen a{color:var(--men)}
+body.doc #goiy,body.noi #goiy,body.doc #duoi{display:none}
+@media(max-width:700px){#viec{left:12px;top:64px;max-width:calc(100vw - 24px)}#so{right:12px;top:12px;bottom:12px}#sotrang{padding:22px 14px 20px 34px;background:linear-gradient(90deg,transparent 23px,#e59a9a 23px 24.5px,transparent 24.5px),linear-gradient(var(--oly) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--oly) 1px,transparent 1px) 0 0/32px 32px,var(--giay)}#sotab{padding:8px 6px 0;gap:2px}#sotab button{padding:7px 10px 8px}.chep{font-size:15px}.haicot{grid-template-columns:minmax(0,1fr)}.bachu .hanbia{font-size:54px}.bangtrong button{width:38px}#thoai{bottom:12px}#so.giua{max-height:calc(100vh - 24px)}}
+@media(max-width:700px) and (pointer:coarse){#viec p{font-size:14px}}
